@@ -528,6 +528,7 @@ table.mt th{color:var(--muted)}
 <p>АИ X: A = 10 / 5 = 2 Y; B = 18 / 6 = 3 Y → у A дешевле</p>
 <p>АИ Y: A = 5 / 10 = 0,5 X; B = 6 / 18 = 0,33 X → у B дешевле</p>
 <p class="ans">A экспортирует X, B экспортирует Y</p>
+<p>Если спросят условия обмена: выгодно обеим, когда 1 X стоит больше 2 Y, но меньше 3 Y (например, 1 X = 2,5 Y)</p>
 <p class="t muted">Абсолютное преимущество по обоим товарам у B (6 больше 5 и 18 больше 10), но торговать выгодно обеим странам: решает сравнительное преимущество.</p>
 </div>
 <div class="card"><div class="lbl">Теория (пункт «б»)</div>
@@ -1056,7 +1057,7 @@ money:{t:'Спрос на деньги',f:[['yn','Yn номинальный ВВ
 trade:{t:'Торговля: максимум, который может произвести страна',f:[['ax','A: max X'],['ay','A: max Y'],['bx','B: max X'],['by','B: max Y']],
  c:function(v){var ax=N(v.ax),ay=N(v.ay),bx=N(v.bx),by=N(v.by);if(![ax,ay,bx,by].every(has))return null;
   var axo=ay/ax,bxo=by/bx,ayo=ax/ay,byo=bx/by;
-  return [['АИ X: A = '+F(ay)+'/'+F(ax)+', B = '+F(by)+'/'+F(bx),F(axo)+' и '+F(bxo)],['X экспортирует',axo<bxo?'A':axo>bxo?'B':'одинаково'],['АИ Y: A = '+F(ax)+'/'+F(ay)+', B = '+F(bx)+'/'+F(by),F(ayo)+' и '+F(byo)],['Y экспортирует',ayo<byo?'A':ayo>byo?'B':'одинаково']]}},
+  return [['АИ X: A = '+F(ay)+'/'+F(ax)+', B = '+F(by)+'/'+F(bx),F(axo)+' и '+F(bxo)],['X экспортирует',axo<bxo?'A':axo>bxo?'B':'одинаково'],['АИ Y: A = '+F(ax)+'/'+F(ay)+', B = '+F(bx)+'/'+F(by),F(ayo)+' и '+F(byo)],['Y экспортирует',ayo<byo?'A':ayo>byo?'B':'одинаково'],['Выгодный обмен: 1 X стоит','от '+F(Math.min(axo,bxo))+' до '+F(Math.max(axo,bxo))+' Y']]}},
 tax:{t:'Тип налога (через пробел, по возрастанию дохода)',f:[['y','доходы','l'],['t','налоги','l']],
  c:function(v){var y=L(v.y),t=L(v.t);if(!y.length||y.length!==t.length)return null;var s=y.map(function(x,i){return t[i]/x*100});
   var up=true,dn=true,eq=true;for(var i=1;i<s.length;i++){var d=s[i]-s[i-1];if(d<=1e-9)up=false;if(d>=-1e-9)dn=false;if(Math.abs(d)>1e-9)eq=false}
