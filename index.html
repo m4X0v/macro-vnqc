@@ -1,0 +1,1086 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Макро: шпаргалка по задачам</title>
+<style>
+
+:root{
+  --bg:#101114;--card:#17181c;--card2:#1d1e23;--line:#2a2b31;
+  --text:#ececec;--muted:#9a9aa3;--accent:#E03A2F;--accent-soft:rgba(224,58,47,.12);
+  --ok:#3fb27f;--ok-soft:rgba(63,178,127,.12);--warn:#e0a52f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+nav{position:sticky;top:0;z-index:10;background:rgba(16,17,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{max-width:880px;margin:0 auto;padding:10px 16px;display:flex;gap:6px;align-items:center;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:8px}
+nav a:hover{color:var(--text);background:var(--card)}
+nav .prog{margin-left:auto;font-size:13px;color:var(--ok);padding-left:10px}
+main{max-width:880px;margin:0 auto;padding:0 16px 80px}
+header{padding:40px 0 8px}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+h1{font-size:40px;line-height:1.05;margin:10px 0 10px;font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+.sub{color:var(--muted);font-size:14px}
+h2{font-size:24px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;margin:48px 0 14px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:6px;height:22px;background:var(--accent);border-radius:2px}
+h3{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-size:30px;font-weight:900;line-height:1.1}
+.stat span{color:var(--muted);font-size:13px}
+.alert{border-color:var(--accent);background:var(--accent-soft)}
+.alert b.t{color:var(--accent)}
+ol,ul{padding-left:20px;margin:6px 0}
+li{margin:4px 0}
+.muted{color:var(--muted)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:6px;background:var(--card2);color:var(--muted);border:1px solid var(--line);vertical-align:middle}
+.tag.r{background:var(--accent-soft);color:var(--accent);border-color:rgba(224,58,47,.35)}
+.tag.g{background:var(--ok-soft);color:var(--ok);border-color:rgba(63,178,127,.35)}
+code,.f{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:14px}
+.f{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:2px 7px;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+td:first-child{color:var(--muted);width:42%}
+td.fm{font-family:"SF Mono",ui-monospace,Menlo,monospace;color:var(--text)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}
+details[open]{border-color:#3a3b42}
+summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+summary::-webkit-details-marker{display:none}
+summary .n{flex:none;min-width:30px;height:30px;border-radius:8px;background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+summary .q{flex:1;font-weight:600}
+summary .chev{flex:none;color:var(--muted);transition:transform .2s;margin-top:4px}
+details[open] summary .chev{transform:rotate(90deg)}
+.done summary .n{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.body{padding:0 18px 16px 58px}
+.body p{margin:8px 0}
+.learn{display:inline-flex;gap:8px;align-items:center;margin-top:10px;font-size:13px;color:var(--muted);cursor:pointer;user-select:none}
+.learn input{accent-color:var(--ok);width:16px;height:16px}
+.sol{border-left:3px solid var(--accent);padding:4px 0 4px 12px;margin:10px 0}
+.draw{background:var(--card2);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.draw b{color:var(--accent)}
+svg.g{display:block;width:100%;max-width:300px;height:auto;margin:8px 0}
+svg.g .ax{stroke:var(--muted);stroke-width:1.5;fill:none}
+svg.g .c1{stroke:var(--text);stroke-width:2.5;fill:none}
+svg.g .c2{stroke:var(--accent);stroke-width:2.5;fill:none}
+svg.g .d{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4;fill:none}
+svg.g text{fill:var(--muted);font-size:12px;font-family:-apple-system,sans-serif}
+svg.g text.a{fill:var(--accent);font-weight:700}
+svg.g text.w{fill:var(--text);font-weight:700}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 56px;position:relative;margin:8px 0}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:8px;background:var(--accent);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.steps li b.h{display:block}
+@media (max-width:560px){h1{font-size:30px}.body{padding:0 14px 14px 14px}td:first-child{width:46%}}
+
+.lbl{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.tickets{font-size:13px;color:var(--muted);margin:-6px 0 10px}
+table.det td:first-child{color:var(--text);width:auto}
+table.det td:last-child{white-space:nowrap}
+table.det a{text-decoration:none;font-weight:700}
+table.fx td:first-child{width:36%}
+table.ex td:first-child{width:20%;white-space:nowrap;color:var(--accent);font-weight:700;font-family:inherit}
+table.ex td{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:13px}
+table.mt{width:auto;min-width:60%;margin:6px 0}
+table.mt td,table.mt th{text-align:center;padding:5px 10px;width:auto;color:var(--text);font-family:"SF Mono",ui-monospace,Menlo,monospace}
+table.mt th{color:var(--muted)}
+.sol{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 14px 14px 0;padding:12px 14px;margin:10px 0}
+.sol p{margin:4px 0;font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:14px}
+.sol p.t{font-family:inherit;font-size:15px;margin-bottom:8px}
+.sol p.t.muted{font-size:13px;margin-top:8px}
+.ans{color:var(--ok);font-weight:800}
+.warn{border-color:var(--warn);background:rgba(224,165,47,.08)}
+.warn .lbl{color:var(--warn)}
+.js-only{display:none}
+.js .js-only{display:block}
+.js nav a.js-only{display:inline-block}
+.cl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.cl-t{font-weight:800;margin-bottom:10px}
+.cl-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}
+.cl-f label{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;font-size:12px;color:var(--muted)}
+.cl-f input{background:var(--card2);border:1px solid var(--line);border-radius:8px;color:var(--text);font:16px "SF Mono",ui-monospace,Menlo,monospace;padding:8px 10px;width:100%}
+.cl-f input:focus{outline:none;border-color:var(--accent)}
+.cl-o{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+.cl-o div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:14px}
+.cl-o span{color:var(--muted)}
+.cl-o b{font-family:"SF Mono",ui-monospace,Menlo,monospace;color:var(--ok);text-align:right}
+</style>
+</head>
+<body>
+<nav><div class="in">
+<a href="#kak">Как узнать тип</a><a href="#t1">1 Мультипл.</a><a href="#t2">2 Банки</a><a href="#t2a">2а Агрегаты</a><a href="#t3">3 Спрос на деньги</a><a href="#t4">4 ИПЦ</a><a href="#t5">5 Реальный ВВП</a><a href="#t6">6 ДС</a><a href="#t7">7 Тождества</a><a href="#t8">8 Безработица</a><a href="#t9">9 Налог</a><a href="#t10">10 Торговля</a><a href="#t11">11 AD-AS</a><a href="#calc" class="js-only">Калькуляторы</a><a href="#mini">Теория из задач</a><a href="#teoriya">30 вопросов</a>
+</div></nav>
+<main>
+<header>
+<div class="kicker">Макроэкономика · экзамен</div>
+<h1>Шпаргалка по задачам</h1>
+<div class="sub">Билет: теория + задача 2 (проще) + задача 3 (сложнее). Все задачи из 30 билетов сведены в 11 типов.</div>
+</header>
+
+<h2 id="kak">Как пользоваться</h2>
+<ol class="steps">
+<li><b class="h">Найди слова из условия в таблице ниже</b>Она скажет тип задачи.</li>
+<li><b class="h">Открой тип и иди по шагам</b>Формула → подставляешь свои числа → ответ. Внизу каждого типа все варианты из билетов с ответами.</li>
+<li><b class="h">На листе пиши так</b>Дано → формула → подстановка → ответ. За формулу и ход решения дают баллы, даже если ошибся в счете.</li>
+<li><b class="h">Теорию отвечай по плану</b>Определение → виды или элементы → формула или график → пример из России. 30 вопросов внизу страницы.</li>
+</ol>
+
+<div class="card">
+<table class="det">
+<tr><th>В условии есть</th><th>Тип</th></tr>
+<tr><td>MPC, MPS, C = a + bY, S = −a + sY; изменились госзакупки, налоги, трансферты или инвестиции; «как изменится ВВП, доход»</td><td><a href="#t1">1 Мультипл.</a></td></tr>
+<tr><td>депозиты, резервы, норма резервирования, кредиты, избыточные резервы, денежная база, наличность</td><td><a href="#t2">2 Банки</a></td></tr>
+<tr><td>вклады до востребования, срочные вклады, M0, M1, M2, коэффициент депонирования</td><td><a href="#t2a">2а Агрегаты</a></td></tr>
+<tr><td>скорость обращения денег, спрос на деньги, транзакционный спрос, спрос со стороны активов</td><td><a href="#t3">3 Деньги</a></td></tr>
+<tr><td>таблица цен и количества за два года; ИПЦ, дефлятор, Ласпейрес, Пааше</td><td><a href="#t4">4 ИПЦ</a></td></tr>
+<tr><td>номинальный ВВП вырос на…, дефлятор 1,10, реальный ВВП, темп инфляции</td><td><a href="#t5">5 Реал. ВВП</a></td></tr>
+<tr><td>стадии производства, выручка, сырье, электроэнергия, зарплата, амортизация</td><td><a href="#t6">6 ДС</a></td></tr>
+<tr><td>дефицит или профицит бюджета, чистый экспорт, сбережения, располагаемый доход; найти S, G, T, NX</td><td><a href="#t7">7 Тождества</a></td></tr>
+<tr><td>занятые, безработные, рабочая сила, естественная, фрикционная, структурная, циклическая, Оукен</td><td><a href="#t8">8 Безработица</a></td></tr>
+<tr><td>таблица «доход — налог», «определите тип налогообложения»</td><td><a href="#t9">9 Налог</a></td></tr>
+<tr><td>две страны, два товара, «может произвести», Смит, Рикардо, кто что экспортирует</td><td><a href="#t10">10 Торговля</a></td></tr>
+<tr><td>таблица «уровень цен — объем AD», «постройте график», кейнсианский или классический отрезок</td><td><a href="#t11">11 AD-AS</a></td></tr>
+</table>
+</div>
+
+<h2 id="t1">1. Мультипликаторы</h2>
+<p class="tickets">Самый частый тип. Билеты 1, 2, 4, 5, 6, 7, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22, 24, 26, 30</p>
+<div class="card"><div class="lbl">Формулы</div>
+<table class="fx">
+<tr><td>Склонности</td><td class="fm">MPC + MPS = 1</td></tr>
+<tr><td>Дано C = a + b·Y</td><td class="fm">MPC = b (число перед Y)</td></tr>
+<tr><td>Дано S = −a + s·Y</td><td class="fm">MPS = s, MPC = 1 − s</td></tr>
+<tr><td>Госрасходы и инвестиции</td><td class="fm">kG = kI = 1 / (1 − MPC) = 1 / MPS</td></tr>
+<tr><td>Трансферты</td><td class="fm">kTR = MPC / (1 − MPC)</td></tr>
+<tr><td>Налоги (всегда минус)</td><td class="fm">kT = −MPC / (1 − MPC)</td></tr>
+<tr><td>Изменение ВВП</td><td class="fm">ΔY = kG·ΔG + kTR·ΔTR + kT·ΔT + kI·ΔI</td></tr>
+<tr><td>Новый ВВП</td><td class="fm">Y1 = Y0 + ΔY</td></tr>
+<tr><td>Обратная задача</td><td class="fm">k = ΔY / ΔI → MPC = 1 − 1/k; ΔI = ΔY / k</td></tr>
+<tr><td>Средние склонности</td><td class="fm">APC = C / Y, APS = S / Y</td></tr>
+<tr><td>Предельная склонность</td><td class="fm">MPC = ΔC / ΔY</td></tr>
+<tr><td>G и T выросли на одну сумму</td><td class="fm">ВВП вырастет на ту же сумму (мультипликатор сбалансированного бюджета = 1)</td></tr>
+</table></div>
+
+<div class="card"><div class="lbl">Готовые мультипликаторы</div>
+<table class="mt"><tr><th>MPC</th><th>MPS</th><th>kG = kI</th><th>kTR</th><th>kT</th></tr>
+<tr><td>0,6</td><td>0,4</td><td>2,5</td><td>1,5</td><td>−1,5</td></tr>
+<tr><td>0,75</td><td>0,25</td><td>4</td><td>3</td><td>−3</td></tr>
+<tr><td>0,8</td><td>0,2</td><td>5</td><td>4</td><td>−4</td></tr>
+<tr><td>0,9</td><td>0,1</td><td>10</td><td>9</td><td>−9</td></tr>
+</table></div>
+
+<div class="card warn"><div class="lbl">Знаки: тут теряют баллы</div>
+<ul>
+<li>Сократили госзакупки → ΔG с минусом.</li>
+<li>Сократили трансферты → ΔTR с минусом. Увеличили → с плюсом.</li>
+<li>Повысили налоги → ΔT с плюсом, но kT отрицательный, поэтому ВВП падает.</li>
+</ul></div>
+
+<div class="card"><div class="lbl">Шаги</div>
+<ol>
+<li>Найди MPC: дан прямо, или число перед Y в C = a + bY, или 1 минус число перед Y в S = −a + sY.</li>
+<li>Посчитай нужные мультипликаторы.</li>
+<li>Каждое изменение умножь на свой мультипликатор, следи за знаками.</li>
+<li>Сложи → ΔY. Если дан исходный ВВП → Y1 = Y0 + ΔY.</li>
+</ol></div>
+
+<div class="sol"><div class="lbl">Пример · Б-5 №2</div>
+<p class="t">Y0 = 7800, госзакупки сократили на 450, трансферты сократили на 120, налоги повысили на 180, MPC = 0,8. Найти новый ВВП.</p>
+<p>kG = 1 / (1 − 0,8) = 5</p>
+<p>kTR = 0,8 / 0,2 = 4</p>
+<p>kT = −0,8 / 0,2 = −4</p>
+<p>ΔY = 5·(−450) + 4·(−120) + (−4)·180</p>
+<p>ΔY = −2250 − 480 − 720 = −3450</p>
+<p class="ans">Y1 = 7800 − 3450 = 4350</p>
+</div>
+
+<div class="card"><div class="lbl">Все варианты из билетов</div>
+<table class="ex">
+<tr><td>Б-1 №3</td><td>Y0 = 3800, налоги +150, MPC = 0,75 → kT = −3 → ΔY = −450 → Y1 = 3350</td></tr>
+<tr><td>Б-2 №2<br>Б-11 №3<br>Б-15 №2</td><td>ΔY = 28, MPS = 0,25 → kI = 1 / 0,25 = 4 → ΔI = 28 / 4 = 7</td></tr>
+<tr><td>Б-4 №2<br>Б-13 №2</td><td>I выросли с 45 до 50, Y с 280 до 330 → kI = 50 / 5 = 10 → MPC = 1 − 1/10 = 0,9</td></tr>
+<tr><td>Б-6 №3</td><td>S = −70 + 0,2Y, ΔI = 125 → MPS = 0,2, kI = 5 → ΔY = 625</td></tr>
+<tr><td>Б-16 №3</td><td>S = −30 + 0,1Y, ΔI = 125 → kI = 10 → ΔY = 1250</td></tr>
+<tr><td>Б-7 №3</td><td>C = 500 + 3/5·Y, трансферты +2,5 → MPC = 0,6, kTR = 0,6 / 0,4 = 1,5 → ΔY = 3,75</td></tr>
+<tr><td>Б-12 №3</td><td>C = 500 + 3/5·Y → kI = 1 / 0,4 = 2,5</td></tr>
+<tr><td>Б-14 №2</td><td>MPC = 0,6, Y0 = 4800, G −30, TR −10, T +20 → kG = 2,5, kTR = 1,5, kT = −1,5 → −75 − 15 − 30 = −120 → Y1 = 4680</td></tr>
+<tr><td>Б-17 №2</td><td>Y0 = 3800, G −280, T +180, MPC = 0,75 → kG = 4, kT = −3 → −1120 − 540 = −1660 → Y1 = 2140</td></tr>
+<tr><td>Б-18 №3</td><td>G −250, T +150, MPC = 0,8 → kG = 5, kT = −4 → −1250 − 600 = −1850</td></tr>
+<tr><td>Б-19 №3</td><td>C = 15 + 0,6Y; при Y = 180: C = 15 + 108 = 123, APC = 123 / 180 = 0,683; TR +12 → kTR = 1,5 → ΔY = 18</td></tr>
+<tr><td>Б-22 №2</td><td>C = 15 + 0,8Y → MPS = 0,2; при Y = 150: C = 135, APC = 0,9; kG = 5; ΔI = 20 → ΔY = 100</td></tr>
+<tr><td>Б-24 №3</td><td>Yd = 200, S = 20 → MPS = 20 / 200 = 0,1, MPC = 0,9 → kTR = 0,9 / 0,1 = 9</td></tr>
+<tr><td>Б-26 №2</td><td>C = 300 + 0,8Y → kTR = 0,8 / 0,2 = 4</td></tr>
+<tr><td>Б-30 №3</td><td>G −450, TR +450, C = 300 + 0,75Y → kG = 4, kTR = 3 → −1800 + 1350 = −450</td></tr>
+</table></div>
+
+<div class="card"><div class="lbl">Теория в этих задачах</div>
+<ul>
+<li><b>MPC</b> = ΔC / ΔY: доля прироста дохода, которая идет на потребление. <b>APC</b> = C / Y: доля всего дохода, которая идет на потребление.</li>
+<li><b>Какой рынок затронет первым</b> (Б-13, Б-17): рынок труда. Изменились инвестиции или госрасходы → изменился совокупный спрос → фирмы меняют выпуск → нанимают или сокращают работников.</li>
+<li><b>Встроенные стабилизаторы</b> (Б-14): прогрессивный подоходный налог, пособия по безработице, социальные трансферты, налог на прибыль. Работают сами, без решений правительства.</li>
+<li><b>Недостатки бюджетно-налоговой политики</b> (Б-30): временные лаги, политические ограничения, эффект вытеснения частных инвестиций, неточность мультипликаторов, дефицит бюджета и рост госдолга.</li>
+</ul></div>
+
+<h2 id="t2">2. Банки и резервы</h2>
+<p class="tickets">Билеты 5, 9, 10, 22, 23, 25, 27, 29</p>
+<div class="card"><div class="lbl">Формулы</div>
+<table class="fx">
+<tr><td>Все резервы</td><td class="fm">R = RR + ER</td></tr>
+<tr><td>Обязательные резервы</td><td class="fm">RR = rr · D</td></tr>
+<tr><td>Норма резервирования</td><td class="fm">rr = RR / D</td></tr>
+<tr><td>Депозиты из резервов</td><td class="fm">D = RR / rr</td></tr>
+<tr><td>Даны депозиты и кредиты</td><td class="fm">R = D − кредиты</td></tr>
+<tr><td>Избыточные резервы</td><td class="fm">ER = R − RR</td></tr>
+<tr><td>Деньги в экономике</td><td class="fm">M = C + D</td></tr>
+<tr><td>Коэффициент депонирования</td><td class="fm">cr = C / D</td></tr>
+<tr><td>Денежный мультипликатор</td><td class="fm">km = (1 + cr) / (cr + rr)</td></tr>
+<tr><td>Предложение денег</td><td class="fm">M = km · MB</td></tr>
+<tr><td>Банковский мультипликатор</td><td class="fm">1 / rr (если наличных нет)</td></tr>
+</table>
+<p class="muted">R все резервы, RR обязательные, ER избыточные, D депозиты, C наличные, MB денежная база. Норма 20% = 0,2.</p></div>
+
+<div class="sol"><div class="lbl">Пример · Б-10 №2</div>
+<p class="t">Депозиты 5600, выдано кредитов 3800, избыточные резервы 1100. Найти норму резервирования.</p>
+<p>R = 5600 − 3800 = 1800</p>
+<p>RR = R − ER = 1800 − 1100 = 700</p>
+<p class="ans">rr = 700 / 5600 = 0,125 = 12,5%</p>
+</div>
+<div class="sol"><div class="lbl">Пример · Б-9 №3</div>
+<p class="t">Норма 12%, депозиты в 8 раз больше наличных (D = 8C), обязательные резервы 600. Найти D, C и количество денег.</p>
+<p>D = RR / rr = 600 / 0,12 = 5000</p>
+<p>C = D / 8 = 5000 / 8 = 625</p>
+<p class="ans">M = C + D = 625 + 5000 = 5625</p>
+</div>
+
+<div class="card"><div class="lbl">Все варианты из билетов</div>
+<table class="ex">
+<tr><td>Б-23 №3</td><td>D = 5800, кредиты 4000, ER = 1200 → R = 1800, RR = 600, rr = 600 / 5800 = 10,3%</td></tr>
+<tr><td>Б-5</td><td>D = 1250, R = 275, rr = 20% → RR = 0,2 · 1250 = 250 → ER = 275 − 250 = 25</td></tr>
+<tr><td>Б-27 №3</td><td>D = 1050, R = 245, rr = 20% → RR = 210, ER = 35</td></tr>
+<tr><td>Б-29 №3</td><td>R = 1, D = 4, rr = 20% → RR = 0,8, ER = 0,2</td></tr>
+<tr><td>Б-22 №3</td><td>rr = 12%, D = 8C, RR = 570 → D = 4750, C = 593,75, M = 5343,75</td></tr>
+<tr><td>Б-25 №3</td><td>MB = 3500, rr = 12%, cr = 0,25 → km = 1,25 / 0,37 ≈ 3,38 → M = 3500 · 3,38 ≈ 11 824</td></tr>
+</table></div>
+
+<div class="card"><div class="lbl">Теория в этих задачах</div>
+<ul>
+<li><b>Функции денег</b> (Б-9): мера стоимости, средство обращения, средство сбережения и накопления, средство платежа, мировые деньги.</li>
+<li><b>Сдерживающая денежно-кредитная политика</b> (Б-9): повысить норму обязательных резервов, повысить ключевую (учетную) ставку, продавать государственные облигации, продавать иностранную валюту и скупать рубли. Стимулирующая: все наоборот.</li>
+</ul></div>
+
+<h2 id="t2a">2а. Денежные агрегаты</h2>
+<p class="tickets">Билеты 1, 18</p>
+<div class="card"><div class="lbl">Состав</div>
+<table class="fx">
+<tr><td>M0</td><td class="fm">наличные</td></tr>
+<tr><td>M1</td><td class="fm">M0 + вклады до востребования</td></tr>
+<tr><td>M2</td><td class="fm">M1 + срочные вклады</td></tr>
+<tr><td>M3</td><td class="fm">M2 + крупные срочные вклады</td></tr>
+<tr><td>Коэффициент депонирования</td><td class="fm">cr = наличные / вклады до востребования</td></tr>
+</table></div>
+<div class="sol"><div class="lbl">Пример · Б-1 №2</div>
+<p class="t">Вклады до востребования 150 (2016) и 180 (2017), срочные 80 и 70, наличные 30 и 25, крупные срочные 20 и 18.</p>
+<p>а) M2 (2016) = 30 + 150 + 80 = 260</p>
+<p class="t muted">Крупные срочные вклады в M2 не входят, они в M3.</p>
+<p>б) cr (2017) = 25 / 180 ≈ 0,14</p>
+<p class="ans">Б-18: M2 (2017) = 25 + 180 + 70 = 275; cr (2016) = 30 / 150 = 0,2</p>
+</div>
+<div class="card"><div class="lbl">Принципы построения агрегатов (пункт «в»)</div>
+<ul>
+<li>Каждый следующий агрегат включает предыдущий, как матрешка: M0 входит в M1, M1 в M2, M2 в M3.</li>
+<li>От M0 к M3 падает ликвидность: срочный вклад труднее быстро превратить в покупку.</li>
+<li>От M0 к M3 растет доходность: по срочным вкладам платят проценты, наличные не приносят ничего.</li>
+</ul></div>
+
+<h2 id="t3">3. Спрос на деньги</h2>
+<p class="tickets">Билеты 3, 8, 20, 26</p>
+<div class="card"><div class="lbl">Формулы</div>
+<table class="fx">
+<tr><td>Уравнение обмена</td><td class="fm">M · V = P · Y</td></tr>
+<tr><td>Номинальный ВВП</td><td class="fm">Yn = P · Y</td></tr>
+<tr><td>Транзакционный спрос</td><td class="fm">Mtr = Yn / V</td></tr>
+<tr><td>Общий спрос на деньги</td><td class="fm">Md = Mtr + спрос со стороны активов (для каждой ставки)</td></tr>
+<tr><td>Изменения в процентах</td><td class="fm">M1/M0 = (P1/P0) · (Y1/Y0) / (V1/V0)</td></tr>
+</table></div>
+<div class="sol"><div class="lbl">Пример · Б-8 №2</div>
+<p class="t">Номинальный ВВП 1800, скорость обращения 3. Спрос на деньги со стороны активов при разных ставках: 180, 210, 250, 290. Найти общий спрос на деньги.</p>
+<p>Mtr = 1800 / 3 = 600</p>
+<p>Общий = 600 + каждое значение спроса со стороны активов</p>
+<p class="ans">780, 810, 850, 890</p>
+<p class="t muted">На фото решения описка «850» в конце, правильно 890.</p>
+</div>
+<div class="card"><div class="lbl">Все варианты</div>
+<table class="ex">
+<tr><td>Б-20 №2</td><td>Yn = 1800, V = 4 → Mtr = 450 → 630, 660, 700, 740</td></tr>
+<tr><td>Б-3 №2</td><td>Yn = 2000, V = 4 → Mtr = 500 → прибавь 500 к каждому значению из таблицы</td></tr>
+<tr><td>Б-26 №3</td><td>V упала на 8%, реальный ВВП вырос на 14%, цены на 10% → M = 1,10 · 1,14 / 0,92 = 1,363 → денежная масса +36,3%; номинальный ВВП = 1,10 · 1,14 = 1,254 → +25,4%</td></tr>
+</table></div>
+<div class="card"><div class="lbl">Если просят график</div>
+<ul>
+<li>По вертикали ставка процента r, по горизонтали количество денег M.</li>
+<li>Транзакционный спрос: вертикальная линия на уровне Mtr, от ставки не зависит.</li>
+<li>Спрос со стороны активов: кривая вниз (ставка ниже → держать деньги выгоднее).</li>
+<li>Общий спрос: та же кривая, сдвинутая вправо на Mtr.</li>
+</ul></div>
+
+<h2 id="t4">4. ИПЦ и дефлятор</h2>
+<p class="tickets">Билеты 3, 8, 12, 15, 20, 29</p>
+<div class="card"><div class="lbl">Формулы</div>
+<table class="fx">
+<tr><td>ИПЦ (Ласпейрес)</td><td class="fm">ΣP1·Q0 / ΣP0·Q0 · 100%</td></tr>
+<tr><td>Дефлятор (Пааше)</td><td class="fm">ΣP1·Q1 / ΣP0·Q1 · 100%</td></tr>
+<tr><td>Инфляция</td><td class="fm">индекс − 100%</td></tr>
+</table>
+<p><b>Запомни:</b> сверху всегда новые цены P1, снизу старые P0. ИПЦ берет <b>старое</b> количество Q0, дефлятор <b>новое</b> Q1. Индекс 1,331 = 133,1% = цены выросли на 33,1%.</p></div>
+<div class="sol"><div class="lbl">Пример · Б-3 №3 (такая же в Б-8, Б-20)</div>
+<table class="mt"><tr><th>Товар</th><th>P0</th><th>P1</th><th>Q0</th><th>Q1</th></tr>
+<tr><td>1</td><td>7</td><td>10</td><td>65</td><td>70</td></tr>
+<tr><td>2</td><td>12</td><td>14</td><td>18</td><td>25</td></tr>
+<tr><td>3</td><td>2</td><td>3</td><td>4</td><td>5</td></tr></table>
+<p>Дефлятор = (10·70 + 14·25 + 3·5) / (7·70 + 12·25 + 2·5)</p>
+<p>= 1065 / 800 = 1,331 → <span class="ans">133,1%</span></p>
+<p>ИПЦ = (10·65 + 14·18 + 3·4) / (7·65 + 12·18 + 2·4)</p>
+<p>= 914 / 679 = 1,346 → <span class="ans">134,6%</span></p>
+<p class="t muted">На фото решения описка «1085», правильно 1065.</p>
+</div>
+<div class="card"><div class="lbl">Все варианты</div>
+<table class="ex">
+<tr><td>Б-12 №2</td><td>ИПЦ: P0 = 7, 12, 2; P1 = 9, 16, 4; Q0 = 125, 80, 40 → (9·125 + 16·80 + 4·40) / (7·125 + 12·80 + 2·40) = 2565 / 1915 = 133,9%</td></tr>
+<tr><td>Б-15 №3</td><td>P0 = 7, 12, 2; P1 = 10, 14, 3. Дефлятор: Q1 = 7, 20, 5 → 365 / 299 = 122,1%. ИПЦ: Q0 = 15, 25, 4 → 512 / 413 = 124,0%</td></tr>
+<tr><td>Б-29 №2</td><td>P0 = 7, 15, 2; P1 = 10, 18, 4. Дефлятор: Q1 = 70, 25, 5 → 1170 / 875 = 133,7%. ИПЦ: Q0 = 65, 18, 4 → 990 / 733 = 135,1%</td></tr>
+</table></div>
+<div class="card"><div class="lbl">Чем отличаются, если спросят</div>
+<ul>
+<li>ИПЦ: только потребительская корзина, вес базового года, учитывает импортные товары.</li>
+<li>Дефлятор: все товары и услуги ВВП, вес текущего года, импорт не учитывает.</li>
+<li>ИПЦ немного завышает рост цен, дефлятор занижает.</li>
+</ul></div>
+
+<h2 id="t5">5. Номинальный и реальный ВВП</h2>
+<p class="tickets">Билеты 7, 12, 23, 25</p>
+<div class="card"><div class="lbl">Формулы</div>
+<table class="fx">
+<tr><td>Реальный ВВП</td><td class="fm">Yr = Yn / дефлятор</td></tr>
+<tr><td>Дефлятор</td><td class="fm">Yn / Yr · 100%</td></tr>
+<tr><td>Базовый год</td><td class="fm">Yn0 = Yr0 (дефлятор = 1)</td></tr>
+<tr><td>ВВП прошлого года</td><td class="fm">Yn0 = Yn1 − ΔYn</td></tr>
+<tr><td>Прирост реального ВВП</td><td class="fm">ΔYr = Yr1 − Yr0</td></tr>
+<tr><td>Темп роста реального ВВП</td><td class="fm">(Yr1 − Yr0) / Yr0 · 100%</td></tr>
+<tr><td>Инфляция</td><td class="fm">π = (Д1 − Д0) / Д0 · 100%</td></tr>
+</table>
+<p class="muted">Дефлятор 1,10 = 110%. Если прошлый год базовый, Д0 = 1, и π = 10%.</p></div>
+<div class="sol"><div class="lbl">Пример · Б-7 №2</div>
+<p class="t">Номинальный ВВП вырос на 800 и составил 4750. Дефлятор 1,10. Найти реальный ВВП и инфляцию.</p>
+<p>Yn0 = 4750 − 800 = 3950 (базовый год, значит Yr0 = 3950)</p>
+<p>Yr1 = 4750 / 1,10 = 4318,18</p>
+<p>ΔYr = 4318,18 − 3950 = 368,18</p>
+<p class="ans">π = (1,10 − 1) / 1 · 100% = 10%</p>
+</div>
+<div class="card"><div class="lbl">Все варианты</div>
+<table class="ex">
+<tr><td>Б-23 №2</td><td>Yn1 = 3850, рост на 750, дефлятор 1,12 → Yn0 = 3100, Yr1 = 3437,5, ΔYr = 337,5, π = 12%</td></tr>
+<tr><td>Б-25 №2</td><td>Yn1 = 3850, рост на 700, дефлятор 1,20 → Yn0 = 3150, Yr1 = 3208,3, ΔYr = 58,3, π = 20%</td></tr>
+</table></div>
+<div class="card"><div class="lbl">Теория в этих задачах</div>
+<ul>
+<li><b>Потенциальный ВВП:</b> максимально возможный выпуск при полной занятости (безработица на естественном уровне) и стабильных ценах.</li>
+<li><b>Показатели экономического роста</b> (Б-12): темп роста реального ВВП, реальный ВВП на душу населения, рост национального дохода, рост производительности труда, рост реальных располагаемых доходов.</li>
+<li><b>ВВП по расходам</b> (Б-7): Y = C + I + G + NX.</li>
+<li><b>Утечки</b> (Б-7): закрытая экономика без государства: S; с государством: S + T; открытая: S + T + Im.</li>
+</ul></div>
+
+<h2 id="t6">6. Добавленная стоимость</h2>
+<p class="tickets">Билеты 9, 17, 19, 21</p>
+<div class="card"><div class="lbl">Формулы</div>
+<table class="fx">
+<tr><td>Добавленная стоимость</td><td class="fm">ДС = выручка − промежуточные затраты</td></tr>
+<tr><td>Выручка</td><td class="fm">P · Q</td></tr>
+<tr><td>Вычитаем</td><td class="fm">сырье, материалы, электроэнергия, все купленное у других фирм</td></tr>
+<tr><td>НЕ вычитаем</td><td class="fm">зарплата, амортизация, прибыль, аренда, проценты</td></tr>
+<tr><td>По стадиям</td><td class="fm">ДС стадии = ее цена − цена прошлой стадии</td></tr>
+<tr><td>В ВВП войдет</td><td class="fm">сумма всех ДС = цена конечного продукта</td></tr>
+</table></div>
+<div class="sol"><div class="lbl">Пример · Б-9 №2 (и Б-21 №3)</div>
+<p class="t">Фирма продала 200 штук по 800. Сырье 35 000, электроэнергия 4 000, зарплата 80 000, амортизация 2 200.</p>
+<p>Выручка = 200 · 800 = 160 000</p>
+<p>ДС = 160 000 − 35 000 − 4 000</p>
+<p class="ans">ДС = 121 000</p>
+<p class="t muted">Зарплату и амортизацию не вычитаем: это часть стоимости, которую создала сама фирма.</p>
+</div>
+<div class="sol"><div class="lbl">Пример · Б-17 №3, по стадиям</div>
+<p class="t">Цены продукции по стадиям: 450, 870, 1000, 1185, 1450.</p>
+<p>ДС: 450; 870 − 450 = 420; 1000 − 870 = 130; 1185 − 1000 = 185; 1450 − 1185 = 265</p>
+<p class="ans">Сумма ДС = 1450 = цена конечного продукта, она и войдет в ВВП</p>
+<p class="t muted">Б-19 №2 так же: последняя стадия 1210 → в ВВП 1210. Складывать все цены нельзя, это двойной счет.</p>
+</div>
+
+<h2 id="t7">7. Макротождества: утечки и инъекции</h2>
+<p class="tickets">Билеты 10, 11, 13, 30</p>
+<div class="card"><div class="lbl">Формулы</div>
+<table class="fx">
+<tr><td>ВВП по расходам</td><td class="fm">Y = C + I + G + NX, NX = Ex − Im</td></tr>
+<tr><td>Располагаемый доход</td><td class="fm">Yd = Y − T + TR = C + S</td></tr>
+<tr><td>Отсюда</td><td class="fm">Y = C + S + T − TR</td></tr>
+<tr><td>Дефицит бюджета</td><td class="fm">G + TR − T</td></tr>
+<tr><td>Профицит бюджета</td><td class="fm">T − G − TR</td></tr>
+<tr><td>Главное тождество</td><td class="fm">S − I = дефицит + NX</td></tr>
+<tr><td>Утечки = инъекции</td><td class="fm">S + T + Im = I + G + Ex</td></tr>
+</table>
+<p class="muted">Утечки: S, T, Im (деньги уходят из потока расходов). Инъекции: I, G, Ex (деньги приходят в поток).</p></div>
+<div class="card"><div class="lbl">Шаги</div>
+<ol>
+<li>Выпиши, что дано, и что считается дефицитом или профицитом.</li>
+<li>S из Y = C + S + T − TR (или Yd = C + S).</li>
+<li>NX или I из главного тождества S − I = дефицит + NX.</li>
+<li>G из Y = C + I + G + NX.</li>
+</ol></div>
+<div class="sol"><div class="lbl">Пример · Б-10 №3</div>
+<p class="t">Y = 500, C = 350, трансферты больше налогов на 20 (TR − T = 20), I = 150, дефицит бюджета 120. Найти S, NX, G.</p>
+<p>S = Y − C − T + TR = 500 − 350 + 20 = 170</p>
+<p>NX = (S − I) − дефицит = (170 − 150) − 120 = −100</p>
+<p>G = Y − C − I − NX = 500 − 350 − 150 + 100 = 100</p>
+<p class="ans">S = 170, NX = −100, G = 100</p>
+<p class="t muted">Проверка: дефицит = G + TR − T = 100 + 20 = 120. Сходится.</p>
+</div>
+<div class="sol"><div class="lbl">Пример · Б-11 №2</div>
+<p class="t">Y = 8000, профицит бюджета 100, Ex − Im = −200, G = 1200, C = 6000. Найти T, I, S, Yd.</p>
+<p>T = G + профицит = 1200 + 100 = 1300</p>
+<p>I = Y − C − G − NX = 8000 − 6000 − 1200 + 200 = 1000</p>
+<p>S + (T − G) = I + NX → S + 100 = 1000 − 200 → S = 700</p>
+<p class="ans">T = 1300, I = 1000, S = 700, Yd = C + S = 6700</p>
+</div>
+<div class="card"><div class="lbl">Еще варианты</div>
+<table class="ex">
+<tr><td>Б-30 №2</td><td>Y = C + I + G + NX = 158 + 30 + 25 + (8 − 12) = 209</td></tr>
+<tr><td>Б-13 №3</td><td>C = все расходы домохозяйств на товары и услуги = 140 + 95 + 30 = 265</td></tr>
+</table></div>
+
+<h2 id="t8">8. Безработица, Оукен, Филлипс</h2>
+<p class="tickets">Билеты 21, 24, 27, 28</p>
+<div class="card"><div class="lbl">Формулы</div>
+<table class="fx">
+<tr><td>Население</td><td class="fm">рабочая сила L + вне рабочей силы</td></tr>
+<tr><td>Рабочая сила</td><td class="fm">L = E + U (занятые + безработные)</td></tr>
+<tr><td>Уровень безработицы</td><td class="fm">u = U / L · 100%</td></tr>
+<tr><td>Естественная</td><td class="fm">u* = (фрикционная + структурная) / L</td></tr>
+<tr><td>Циклическая</td><td class="fm">u цикл = u − u*; в людях: u цикл · L</td></tr>
+<tr><td>Дано u* и фрикц. + структ.</td><td class="fm">L = (фрикц. + структ.) / u*</td></tr>
+<tr><td>Закон Оукена</td><td class="fm">(Y − Y*) / Y* = −2,5 · (u − u*)</td></tr>
+</table>
+<p class="muted">Каждый 1% циклической безработицы = ВВП ниже потенциального на 2,5%.</p></div>
+<div class="sol"><div class="lbl">Пример · Б-21 №2</div>
+<p class="t">Население 18 млн, нетрудоспособные 9, вне рабочей силы 10, занятые 7, естественная безработица 8%.</p>
+<p>Добровольно выбывшие = вне рабочей силы − нетрудоспособные = 10 − 9 = 1 млн</p>
+<p>L = 18 − 10 = 8 млн</p>
+<p>U = L − E = 8 − 7 = 1 млн</p>
+<p>u = 1 / 8 = 12,5%</p>
+<p>u цикл = 12,5 − 8 = 4,5% → 0,045 · 8 = 0,36 млн человек</p>
+<p class="ans">Оукен: ВВП ниже потенциального на 2,5 · 4,5 = 11,25%</p>
+</div>
+<div class="card"><div class="lbl">Все варианты</div>
+<table class="ex">
+<tr><td>Б-24<br>Б-27</td><td>те же данные, u* = 5% → u цикл = 7,5%, это 0,6 млн человек; ВВП ниже на 2,5 · 7,5 = 18,75%. Добровольно выбывшие можно и так: трудоспособные 9 − L 8 = 1</td></tr>
+<tr><td>Б-28 №3</td><td>u* = 5%, фрикционные 4, структурные 3, циклические 2,8 млн → U = 9,8; U* = 7; L = 7 / 0,05 = 140; u = 9,8 / 140 = 7%; ВВП ниже на 2,5 · (7 − 5) = 5%</td></tr>
+</table></div>
+<div class="card"><div class="lbl">Теория в этих задачах</div>
+<ul>
+<li><b>Закон Оукена:</b> если фактическая безработица выше естественной на 1%, ВВП отстает от потенциального на 2,5%. (Y − Y*) / Y* = −β·(u − u*), β = 2,5.</li>
+<li><b>Кривая Филлипса:</b> в краткосрочном периоде обратная связь инфляции и безработицы: снижаешь безработицу, получаешь рост цен. В долгосрочном кривая вертикальна на уровне естественной безработицы.</li>
+<li><b>Добровольно выбывшие (вне рабочей силы):</b> трудоспособные, которые не работают и не ищут работу: домохозяйки, студенты очной формы, школьники старше 16 лет, люди без определенного места жительства.</li>
+<li><b>Виды безработицы:</b> фрикционная (ищет работу получше, переезд), структурная (профессия больше не нужна), циклическая (спад в экономике). Естественная = фрикционная + структурная.</li>
+</ul></div>
+
+<h2 id="t9">9. Тип налогообложения</h2>
+<p class="tickets">Билет 14</p>
+<div class="card">
+<table class="fx">
+<tr><td>Средняя ставка</td><td class="fm">t = T / Y · 100% для каждой строки</td></tr>
+<tr><td>Ставка растет с доходом</td><td class="fm">прогрессивный</td></tr>
+<tr><td>Ставка одинаковая</td><td class="fm">пропорциональный</td></tr>
+<tr><td>Ставка падает с ростом дохода</td><td class="fm">регрессивный</td></tr>
+</table></div>
+<div class="sol"><div class="lbl">Пример · Б-14 №3</div>
+<p>Делим налог на доход в каждой строке: 5%, 12%, 22%, 35%</p>
+<p class="ans">Ставка растет вместе с доходом → прогрессивный налог</p>
+</div>
+
+<h2 id="t10">10. Международная торговля</h2>
+<p class="tickets">Билеты 2, 6, 16</p>
+<div class="card"><div class="lbl">Как решать</div>
+<table class="fx">
+<tr><td>Альтернативные издержки X</td><td class="fm">АИ X = max Y / max X (сколько Y теряем ради 1 X)</td></tr>
+<tr><td>Альтернативные издержки Y</td><td class="fm">АИ Y = max X / max Y</td></tr>
+<tr><td>Кто экспортирует товар</td><td class="fm">страна, у которой АИ этого товара меньше</td></tr>
+<tr><td>Абсолютное преимущество</td><td class="fm">кто производит больше товара из тех же ресурсов</td></tr>
+</table>
+<p class="muted">Если даны не объемы, а затраты (часы на единицу товара), то наоборот: АИ X = затраты на X / затраты на Y.</p></div>
+<div class="sol"><div class="lbl">Пример · Б-2 №3 (и Б-6 №2, Б-16 №2)</div>
+<p class="t">Страна A может произвести 5 X или 10 Y. Страна B: 6 X или 18 Y.</p>
+<p>АИ X: A = 10 / 5 = 2 Y; B = 18 / 6 = 3 Y → у A дешевле</p>
+<p>АИ Y: A = 5 / 10 = 0,5 X; B = 6 / 18 = 0,33 X → у B дешевле</p>
+<p class="ans">A экспортирует X, B экспортирует Y</p>
+<p class="t muted">Абсолютное преимущество по обоим товарам у B (6 больше 5 и 18 больше 10), но торговать выгодно обеим странам: решает сравнительное преимущество.</p>
+</div>
+<div class="card"><div class="lbl">Теория (пункт «б»)</div>
+<ul>
+<li><b>Смит, абсолютные преимущества:</b> страна специализируется на товарах, которые производит с абсолютно меньшими затратами, чем другие страны, и обменивает их.</li>
+<li><b>Рикардо, сравнительные преимущества:</b> сравнивают альтернативные издержки. Страна выпускает тот товар, где ее относительные издержки ниже, даже если по всем товарам она уступает. Торговля выгодна обеим.</li>
+</ul></div>
+
+<h2 id="t11">11. График AD-AS</h2>
+<p class="tickets">Билеты 5, 28</p>
+<div class="card"><div class="lbl">Как строить</div>
+<ol>
+<li>Оси: по горизонтали реальный ВВП Y, по вертикали уровень цен P.</li>
+<li>AD: точки из таблицы, линия идет вниз вправо.</li>
+<li>AS из трех отрезков. Горизонтальный (кейнсианский): спад, цены стоят, растет выпуск. Восходящий (промежуточный): растут и выпуск, и цены. Вертикальный (классический): полная занятость, потенциальный ВВП, растут только цены.</li>
+<li>Равновесие: пересечение AD и AS, там объем спроса равен объему предложения при одной цене.</li>
+</ol></div>
+<div class="sol"><div class="lbl">Пример · Б-5 №3, Б-28 №2</div>
+<svg class="g" viewBox="0 0 320 220" role="img" aria-label="График AD-AS">
+<path class="ax" d="M40 12 V190 H308"/>
+<polyline class="c1" points="69,54 127,88 184,122 271,156"/>
+<polyline class="c2" points="44,156 127,156 184,122 271,68 271,16"/>
+<path class="d" d="M184 122 V190 M184 122 H40"/>
+<circle cx="184" cy="122" r="4.5" fill="#E03A2F"/>
+<text x="26" y="14">P</text><text x="300" y="206">Y</text>
+<text class="w" x="74" y="48">AD</text>
+<text class="a" x="278" y="28">AS</text>
+<text class="a" x="192" y="116">E</text>
+<text x="116" y="206">300</text><text x="173" y="206">400</text><text x="260" y="206">550</text>
+<text x="4" y="126">1,20</text><text x="4" y="160">1,15</text>
+</svg>
+<p>AD: (200; 1,30), (300; 1,25), (400; 1,20), (550; 1,15)</p>
+<p>AS: P = 1,15 при Y от 200 до 300; дальше рост до 550; вертикаль при Y = 550</p>
+<p class="ans">Равновесие: P = 1,20, Y = 400, на промежуточном (восходящем) отрезке</p>
+<p class="t muted">В равновесии I = S.</p>
+</div>
+
+<section class="js-only">
+<h2 id="calc">Калькуляторы</h2>
+<p class="tickets">Вводи числа, ответ считается сразу. Дробные через запятую. Минус: переключи клавиатуру на «123».</p>
+<div id="calcs"></div>
+</section>
+
+<h2 id="mini">Теория из задач</h2>
+<p class="tickets">Короткие ответы на пункты «б» и «в», которые стоят прямо в задачах</p>
+<div class="card"><b>Функции денег</b> (Б-9)
+<ul>
+<li>Мера стоимости: в деньгах выражаем цены всех товаров.</li>
+<li>Средство обращения: посредник при обмене.</li>
+<li>Средство сбережения и накопления: деньги можно отложить.</li>
+<li>Средство платежа: долги, налоги, зарплата, кредиты.</li>
+<li>Мировые деньги: расчеты между странами.</li>
+</ul></div>
+<div class="card"><b>Денежно-кредитная политика ЦБ</b> (Б-9)
+<ul>
+<li><b>Сдерживающая</b> (дорогие деньги, против инфляции): повысить норму обязательных резервов, повысить ключевую (учетную) ставку, продавать государственные облигации, продавать иностранную валюту и скупать рубли.</li>
+<li><b>Стимулирующая</b> (дешевые деньги, против спада): все наоборот.</li>
+</ul></div>
+<div class="card"><b>Принципы построения денежных агрегатов</b> (Б-1, Б-18)
+<ul>
+<li>Каждый следующий включает предыдущий: M0 → M1 → M2 → M3.</li>
+<li>Ликвидность падает от M0 к M3.</li>
+<li>Доходность растет от M0 к M3.</li>
+</ul></div>
+<div class="card"><b>Встроенные (автоматические) стабилизаторы</b> (Б-14, Б-30)
+<ul>
+<li>Прогрессивный подоходный налог, пособия по безработице, социальные трансферты, налог на прибыль.</li>
+<li>Работают сами, без решений правительства: в спад налоги падают, а пособия растут, это поддерживает спрос. В подъем наоборот.</li>
+</ul></div>
+<div class="card"><b>Недостатки бюджетно-налоговой политики</b> (Б-30)
+<ul>
+<li>Временные лаги: пока решение примут и запустят, ситуация уже другая.</li>
+<li>Политические ограничения: решения зависят от выборов и интересов.</li>
+<li>Эффект вытеснения: госрасходы поднимают ставку и вытесняют частные инвестиции.</li>
+<li>Неточность мультипликаторов: заранее не знаешь точный эффект.</li>
+<li>Дефицит бюджета и рост госдолга.</li>
+</ul></div>
+<div class="card"><b>Утечки и инъекции</b> (Б-7, Б-10, Б-11, Б-13)
+<ul>
+<li>Утечки (уходят из потока расходов): сбережения S, налоги T, импорт Im.</li>
+<li>Инъекции (приходят в поток): инвестиции I, госрасходы G, экспорт Ex.</li>
+<li>Закрытая экономика без государства: S = I. С государством: S + T = I + G. Открытая: S + T + Im = I + G + Ex.</li>
+</ul></div>
+<div class="card"><b>Склонности</b> (Б-5, Б-19, Б-22)
+<ul>
+<li>MPC = ΔC / ΔY: доля прироста дохода, которая идет на потребление. MPS = 1 − MPC.</li>
+<li>APC = C / Y: доля всего дохода, которая идет на потребление. APS = S / Y.</li>
+</ul></div>
+<div class="card"><b>Какой рынок затронет первым</b> (Б-13, Б-17)
+<ul><li>Рынок труда: изменились инвестиции или госрасходы → изменился совокупный спрос → фирмы меняют выпуск → нанимают или сокращают работников.</li></ul></div>
+<div class="card"><b>Закон Оукена и кривая Филлипса</b> (Б-21, Б-24, Б-27)
+<ul>
+<li>Оукен: безработица выше естественной на 1% → ВВП ниже потенциального на 2,5%.</li>
+<li>Филлипс: в краткосрочном периоде чем ниже безработица, тем выше инфляция. В долгосрочном кривая вертикальна на уровне естественной безработицы.</li>
+</ul></div>
+<div class="card"><b>Смит и Рикардо</b> (Б-2, Б-6, Б-16)
+<ul>
+<li>Смит: абсолютное преимущество, специализация на товаре с абсолютно меньшими затратами.</li>
+<li>Рикардо: сравнительное преимущество, специализация на товаре с меньшими альтернативными издержками. Выгодно обеим странам.</li>
+</ul></div>
+<div class="card"><b>Потенциальный ВВП и рост</b> (Б-12, Б-25)
+<ul>
+<li>Потенциальный ВВП: максимум, который экономика выпускает при полной занятости и стабильных ценах.</li>
+<li>Показатели роста: темп роста реального ВВП, реальный ВВП на душу населения, рост национального дохода, производительности труда, реальных располагаемых доходов.</li>
+</ul></div>
+<div class="card"><b>Добровольно выбывшие</b> (Б-21, Б-24, Б-28)
+<ul><li>Трудоспособные, которые не работают и не ищут работу: домохозяйки, студенты очной формы, школьники старше 16 лет, люди без определенного места жительства. В рабочую силу не входят.</li></ul></div>
+<div class="card"><b>График спроса на деньги</b> (Б-26)
+<ul><li>Транзакционный спрос от ставки не зависит, поэтому на графике «ставка — деньги» это вертикальная линия.</li></ul></div>
+
+<h2 id="teoriya">Теория: 30 вопросов</h2>
+<p class="muted">Официальный типовой перечень из РПД, 30 вопросов. ★ темы лекций, которые точно читали твоей группе.</p>
+<div class="tools"><button onclick="tog('#voprosy-list',true)">Открыть всё</button><button onclick="tog('#voprosy-list',false)">Свернуть всё</button></div>
+<div id="voprosy-list">
+
+<h3>Тема 1–2. Введение и показатели</h3>
+
+<details open data-id="q1"><summary><span class="n">1</span><span class="q">Предмет и методы макроэкономического исследования</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>Предмет:</b> экономика страны как целое. Совокупный выпуск (ВВП), общий уровень цен, инфляция, безработица, рост, циклы, госбюджет, деньги, внешняя торговля.</li>
+<li><b>Агрегирование:</b> объединяем миллионы рынков в 4 (товаров, труда, денег, ценных бумаг) и 4 агента (домохозяйства, фирмы, государство, заграница).</li>
+<li><b>Моделирование:</b> экзогенные переменные задаются извне (налоги, госрасходы, денежная масса), эндогенные получаются внутри модели (ВВП, цены, ставка).</li>
+<li><b>Другие методы:</b> равновесный анализ, позитивный («что есть») и нормативный («что должно быть») подход, номинальные и реальные величины, запасы и потоки.</li>
+<li><b>Школы:</b> классики (Смит, Сэй: рынок сам себя регулирует, цены гибкие). Кейнсианство (Кейнс, 1936: цены жёсткие, выпуск определяется спросом, государство должно стимулировать спрос). Монетаризм (Фридмен: главное денежная масса, растить её с постоянным темпом). Новая классика (рациональные ожидания, Лукас).</li>
+</ul>
+</div></details>
+
+<details open data-id="q2"><summary><span class="n">2</span><span class="q">Модель кругооборота продуктов и доходов. Потоки и запасы</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li>Домохозяйства продают фирмам ресурсы (труд, капитал, землю) и получают доходы, на которые покупают товары фирм. Поток расходов одной стороны равен потоку доходов другой.</li>
+<li>Полная модель: добавляются финансовый рынок, государство и заграница.</li>
+<li><b>Изъятия (утечки):</b> сбережения S, налоги T, импорт Im. <b>Инъекции:</b> инвестиции I, госзакупки G, экспорт Ex.</li>
+<li><b>Равновесие:</b> S + T + Im = I + G + Ex. В простой модели S = I.</li>
+<li><b>Потоки</b> считают за период: ВВП за год, доход, инвестиции, дефицит бюджета. <b>Запасы</b> считают на дату: капитал, национальное богатство, госдолг, число безработных. Пример связи: дефицит (поток) увеличивает госдолг (запас).</li>
+</ul>
+</div></details>
+
+<details open data-id="q3"><summary><span class="n">3</span><span class="q">ВВП: принципы и методы расчёта. Номинальный и реальный ВВП. ВВП на душу</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>ВВП</b> это рыночная стоимость всех <b>конечных</b> товаров и услуг, произведённых <b>на территории</b> страны за год.</li>
+<li><b>Не включают:</b> промежуточную продукцию (иначе двойной счёт), перепродажи б/у, трансферты, финансовые сделки, домашний труд.</li>
+<li><b>Три метода:</b> по расходам C + I + G + Xn; по доходам: зарплаты + рента + проценты + прибыль + амортизация + косвенные налоги; производственный: сумма добавленной стоимости. Все дают одно число, потому что каждый рубль расходов чей-то доход.</li>
+<li><b>Номинальный</b> в текущих ценах, <b>реальный</b> в ценах базового года. Дефлятор = номинальный / реальный.</li>
+<li><b>ВВП на душу</b> = ВВП / население, мера уровня жизни. Для сравнения стран используют ВВП по ППС.</li>
+<li><b>Минусы ВВП:</b> не видит досуг, экологию, качество, неравенство, теневую экономику. Поэтому есть чистое экономическое благосостояние и индекс человеческого развития.</li>
+</ul>
+</div></details>
+
+<details open data-id="q4"><summary><span class="n">4</span><span class="q">ЧВП, ВНД, ЧНД, ВНРД в системе национальных счетов</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>ЧВП</b> = ВВП − амортизация (потребление основного капитала). Показывает, сколько создано сверх возмещения износа.</li>
+<li><b>ВНД</b> = ВВП + сальдо первичных доходов из-за рубежа (зарплаты, проценты, дивиденды). Считает доходы резидентов, где бы они ни были заработаны. ВВП отвечает на вопрос «где», ВНД на вопрос «кем».</li>
+<li><b>ЧНД</b> = ВНД − амортизация.</li>
+<li><b>ВНРД</b> = ВНД + сальдо текущих трансфертов (переводы мигрантов, помощь). Сколько страна реально может потратить на потребление и сбережение.</li>
+<li>Для России ВНД обычно меньше ВВП: дивиденды и проценты уходят иностранным инвесторам.</li>
+</ul>
+</div></details>
+
+<h3>Тема 3. Равновесие на товарном рынке</h3>
+
+<details open data-id="q5"><summary><span class="n">5</span><span class="q">★ Совокупный спрос (AD) и его составляющие. Кривая AD. Факторы</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>AD</b> это реальный объём производства, который все агенты готовы купить при каждом уровне цен. <b>AD = C + I + G + Xn</b>. В G не входят трансферты.</li>
+<li><b>Кривая наклонена вниз</b> (рост цен снижает спрос) из-за трёх эффектов. <b>Процентной ставки:</b> P↑ → нужно больше денег → r↑ → I и C в кредит падают. <b>Богатства:</b> P↑ → сбережения обесцениваются → C↓. <b>Импортных закупок:</b> P↑ внутри → импорт выгоднее, экспорт хуже → Xn↓.</li>
+<li><b>Неценовые факторы</b> (сдвигают всю кривую): благосостояние и ожидания потребителей и фирм, налоги, ставка процента, валютный курс, денежная масса и скорость её обращения, госрасходы и трансферты, инфляция за рубежом.</li>
+</ul>
+<div class="draw"><b>Рисуй:</b> оси P (вверх) и Y (вправо), прямая AD сверху-слева вниз-вправо. Рост спроса = сдвиг AD вправо.</div>
+</div></details>
+
+<details open data-id="q6"><summary><span class="n">6</span><span class="q">★ Совокупное предложение (AS). Кривая AS. Факторы</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>AS</b> это реальный объём производства, который может быть произведён при каждом уровне цен.</li>
+<li><b>Три отрезка кривой.</b> 1) <b>Горизонтальный (кейнсианский):</b> глубокий спад, много свободных ресурсов, цены жёсткие, выпуск растёт без роста цен. 2) <b>Промежуточный (восходящий):</b> ресурсы дорожают, выпуск растёт вместе с ценами. 3) <b>Вертикальный (классический, LRAS):</b> полная занятость Yf, рост спроса поднимает только цены.</li>
+<li><b>Классики:</b> длительный период, цены гибкие, Y = Yf и не зависит от цен. <b>Кейнсианцы:</b> короткий период, цены жёсткие, Y &lt; Yf.</li>
+<li><b>Неценовые факторы в коротком периоде:</b> цены на ресурсы, производительность, налоги и субсидии, профсоюзы, законодательство, стихийные бедствия.</li>
+<li><b>В долгом периоде</b> (сдвигают Yf): численность рабочей силы, технологии, капитал, госполитика.</li>
+</ul>
+<svg class="g" viewBox="0 0 260 180"><path class="ax" d="M30 8V160H252"/><path class="d" d="M200 160V14"/><path class="c1" d="M40 128H110Q172 124 196 60L200 14"/><path class="c2" d="M62 30L232 150"/><text x="14" y="16">P</text><text x="244" y="174">Y</text><text x="194" y="174">Yf</text><text class="w" x="204" y="26">AS</text><text class="a" x="218" y="140">AD</text><text x="66" y="120">1</text><text x="160" y="108">2</text><text x="206" y="56">3</text></svg>
+</div></details>
+
+<details open data-id="q7"><summary><span class="n">7</span><span class="q">★ Равновесие в модели AD-AS и факторы его изменения</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>Равновесие:</b> точка E, где AD = AS. В ней I = S. Краткосрочное равновесие на пересечении AD и SRAS, долгосрочное на LRAS при полной занятости Yf.</li>
+<li><b>Положительный шок AD</b> (спрос вырос): Y↑ и P↑, появляется инфляционный разрыв (перегрев). В долгом периоде выпуск возвращается к Yf, цены остаются выше.</li>
+<li><b>Отрицательный шок AD:</b> Y↓. Цены вниз не идут из-за <b>эффекта храповика</b> (цены легко растут, но с трудом снижаются), поэтому спад затягивается и нужно вмешательство государства.</li>
+<li><b>Положительный шок AS</b> (дешёвые ресурсы, технологии): Y↑, P↓.</li>
+<li><b>Отрицательный шок AS</b> (подорожала нефть, санкции): Y↓ и P↑ одновременно. Это <b>стагфляция</b>, инфляция издержек.</li>
+</ul>
+<div class="draw"><b>Рисуй:</b> AD и AS, точку E, потом сдвиг одной кривой и новую точку E₂, отметь изменение P и Y.</div>
+</div></details>
+
+<details open data-id="q8"><summary><span class="n">8</span><span class="q">★ Функции потребления и сбережения. APC, MPC, APS, MPS. Факторы</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>Потребление:</b> C = Ca + b·Yd. Ca это автономное потребление (не зависит от дохода, тратим даже при нуле), b = MPC, Yd = Y − T располагаемый доход.</li>
+<li><b>Сбережения:</b> S = −Ca + (1 − b)·Yd, зеркало функции потребления.</li>
+<li>APC = C/Yd, MPC = ΔC/ΔYd, APS = S/Yd, MPS = ΔS/ΔYd. <b>APC + APS = 1, MPC + MPS = 1</b>, всё от 0 до 1.</li>
+<li><b>Основной психологический закон Кейнса:</b> с ростом дохода люди увеличивают потребление, но меньше, чем растёт доход. С ростом дохода APC падает, APS растёт.</li>
+<li><b>Факторы:</b> доход (главный), богатство, уровень цен, ожидания, налоги, потребительский долг, предложение товаров, ажиотажный спрос.</li>
+<li><b>Модели потребления:</b> Кузнец (в длинном периоде доля сбережений стабильна). Модильяни (жизненный цикл: в молодости берём в долг, в зрелости копим, в старости тратим). Фридмен (перманентный доход: потребление зависит от среднего ожидаемого дохода, случайный доход лучше сберечь). Фишер (выбор между потреблением сейчас и потом зависит от ставки).</li>
+<li><b>Из лекции:</b> страна бедная, если на еду уходит больше 1/3 потребительских расходов.</li>
+</ul>
+</div></details>
+
+<details open data-id="q9"><summary><span class="n">9</span><span class="q">★ Инвестиции в макроэкономике. Факторы спроса на инвестиции</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>Инвестиции</b> это вложения в производство с целью получения дохода: в оборудование, здания, запасы (ТМЗ). Покупка акций в макроэкономике не считается инвестициями, это перераспределение активов. Источник инвестиций: сбережения.</li>
+<li><b>Валовые</b> = амортизация + <b>чистые</b>. Подъём: валовые больше амортизации. Спад: меньше. Депрессия: равны.</li>
+<li><b>Автономные</b> не зависят от дохода, зависят от ставки: I = I₀ − d·r. <b>Индуцированные</b> растут вслед за доходом: MPI·Y.</li>
+<li><b>Правило:</b> проект выгоден, если ожидаемая норма прибыли больше реальной ставки процента (NPV &gt; 0). Чем выше ставка, тем меньше инвестиций, поэтому кривая спроса на инвестиции наклонена вниз.</li>
+<li><b>Факторы:</b> ожидаемая норма прибыли, ставка процента, налоги, стоимость оборудования, технологии, загрузка мощностей, ожидания, инфляция.</li>
+<li>Инвестиции самый нестабильный компонент AD, поэтому их колебания одна из причин циклов.</li>
+</ul>
+</div></details>
+
+<details open data-id="q10"><summary><span class="n">10</span><span class="q">★ Равновесие в кейнсианской модели. Мультипликатор. Парадокс бережливости</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>Два условия равновесия.</b> 1) Выпуск равен планируемым расходам: Y = E = C + I + G + Xn (крест Кейнса). 2) Изъятия равны инъекциям: S = I.</li>
+<li>Если E &gt; Y, запасы сокращаются и фирмы наращивают выпуск. Если E &lt; Y, копятся незапланированные запасы и выпуск сокращается.</li>
+<li><b>Мультипликатор:</b> ΔY = k·ΔE, k = 1/(1 − MPC) = 1/MPS. Рост расходов на 1 даёт рост дохода больше чем на 1, потому что чьи-то расходы это чей-то доход, и цепочка повторяется. Работает в коротком периоде при неполной занятости.</li>
+<li><b>Разрывы:</b> рецессионный (дефляционный), когда равновесный Y ниже Y*: расходы надо поднять на (Y* − Y)/k. Инфляционный, когда Y выше Y*: расходы надо сократить.</li>
+<li><b>Парадокс бережливости:</b> если все разом начнут больше сберегать, C падает, через мультипликатор падает Y, и в итоге общие сбережения не растут, а то и падают.</li>
+<li><b>Акселератор:</b> I = v·ΔY, рост дохода вызывает ускоренный рост инвестиций. Мультипликатор вместе с акселератором объясняют циклы.</li>
+</ul>
+<svg class="g" viewBox="0 0 260 180"><path class="ax" d="M30 8V160H252"/><path class="c1" d="M30 160L180 10"/><path class="c2" d="M30 110L240 40"/><path class="d" d="M105 85V160"/><circle cx="105" cy="85" r="4" fill="var(--accent)"/><text x="14" y="16">E</text><text x="244" y="174">Y</text><text class="w" x="150" y="22">E = Y (45°)</text><text class="a" x="178" y="52">C+I+G+Xn</text><text x="88" y="174">Yравн</text><text class="w" x="88" y="80">E</text></svg>
+</div></details>
+
+<h3>Тема 4. Рост и циклы</h3>
+
+<details open data-id="q11"><summary><span class="n">11</span><span class="q">Экономический рост: показатели, виды, источники. Модели роста</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>Рост</b> это долгосрочное увеличение реального ВВП (лучше на душу населения). Показатель: темп роста g = (Y₁ − Y₀)/Y₀. Правило 70: экономика удвоится за 70/g лет.</li>
+<li><b>Реальный и потенциальный</b>: фактический рост против роста при полной занятости ресурсов.</li>
+<li><b>Типы:</b> экстенсивный (больше ресурсов: людей, станков), интенсивный (лучше используем: технологии, производительность), смешанный (в реальности всегда он).</li>
+<li><b>Источники:</b> труд, капитал, природные ресурсы, научно-технический прогресс, человеческий капитал, институты.</li>
+<li><b>Неокейнсианская модель Харрода–Домара:</b> g = s/v (норма сбережения / капиталоёмкость). Равновесный рост неустойчив, нужна помощь государства.</li>
+<li><b>Неоклассическая модель Солоу:</b> Y = A·K^α·L^(1−α) (Кобб–Дуглас). Экономика приходит в устойчивое состояние, долгосрочный рост на душу даёт только технический прогресс. Золотое правило накопления даёт максимум потребления.</li>
+<li><b>Новые модели</b> (Ромер, Лукас): рост изнутри, за счёт знаний, инноваций, человеческого капитала.</li>
+</ul>
+</div></details>
+
+<details open data-id="q12"><summary><span class="n">12</span><span class="q">Экономические циклы: фазы, виды, теории</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>Цикл</b> это повторяющиеся колебания деловой активности вокруг долгосрочного тренда.</li>
+<li><b>Фазы:</b> кризис (спад) → депрессия (дно) → оживление → подъём (пик). Укрупнённо: сжатие и расширение.</li>
+<li><b>Виды по длине:</b> Китчина 3–4 года (запасы), Жюгляра 7–11 лет (инвестиции в оборудование), Кузнеца 15–25 лет (строительство), Кондратьева 45–60 лет (смена технологий).</li>
+<li><b>Индикаторы:</b> проциклические (ВВП, прибыль, инвестиции, занятость растут на подъёме), контрциклические (безработица, банкротства), ациклические. А ещё опережающие, совпадающие и запаздывающие.</li>
+<li><b>Теории:</b> внешние причины (войны, шоки, открытия, «солнечные пятна» Джевонса) и внутренние (недопотребление, перенакопление капитала, денежная теория, взаимодействие мультипликатора и акселератора, политический цикл).</li>
+<li><b>Антикризисная политика:</b> контрциклическая. В спад стимулировать (G↑, T↓, ставка↓), в перегрев сдерживать.</li>
+</ul>
+</div></details>
+
+<h3>Тема 5. Безработица и инфляция</h3>
+
+<details open data-id="q13"><summary><span class="n">13</span><span class="q">Виды и причины безработицы. Последствия. Закон Оукена</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>Безработный по МОТ:</b> нет работы, ищет её и готов приступить. <b>Регистрируемая</b> безработица учитывает только вставших на учёт в службе занятости, она сильно меньше.</li>
+<li>Рабочая сила L = занятые + безработные. Уровень u = U/L × 100%.</li>
+<li><b>Фрикционная:</b> поиск и смена работы. <b>Структурная:</b> навыки не совпадают со спросом (технологии поменялись). <b>Циклическая:</b> из-за спада.</li>
+<li><b>Естественная</b> = фрикционная + структурная. Это безработица при полной занятости, она не равна нулю.</li>
+<li><b>Почему зарплата негибкая:</b> МРОТ, профсоюзы, долгосрочные контракты, эффективная зарплата.</li>
+<li><b>Последствия:</b> недопроизведённый ВВП, потеря навыков, нагрузка на бюджет, бедность, преступность.</li>
+<li><b>Закон Оукена:</b> каждый 1 п.п. циклической безработицы означает отставание ВВП от потенциального на β (2–3)%.</li>
+<li><b>Как снижать:</b> классики за гибкие зарплаты, кейнсианцы за стимулирование спроса и общественные работы. Плюс переобучение и службы занятости.</li>
+<li>Россия: безработица около 2%, исторический минимум, дефицит кадров.</li>
+</ul>
+</div></details>
+
+<details open data-id="q14"><summary><span class="n">14</span><span class="q">★ Инфляция: понятие, виды, ожидания. Инфляция спроса и издержек. Последствия</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>Инфляция</b> это устойчивый рост общего уровня цен, то есть падение покупательной способности денег.</li>
+<li><b>Измерение:</b> ИПЦ (Ласпейрес, фиксированная корзина), дефлятор ВВП (Пааше), индекс Фишера. Темп π = (P₁ − P₀)/P₀.</li>
+<li><b>По темпу:</b> ползучая до 10% в год, галопирующая 10–200%, гиперинфляция выше. <b>По форме:</b> открытая и подавленная (цены заморожены, зато дефицит). Ожидаемая и неожиданная. Сбалансированная и несбалансированная.</li>
+<li><b>Инфляция спроса:</b> AD растёт быстрее возможностей производства (эмиссия, госрасходы, дешёвые кредиты). «Слишком много денег гонится за слишком малым количеством товаров».</li>
+<li><b>Инфляция издержек:</b> AS падает из-за роста цен на сырьё, энергию, зарплат, налогов, ослабления рубля. Даёт стагфляцию.</li>
+<li><b>Инфляционные ожидания:</b> люди и фирмы ждут роста цен и заранее закладывают его в цены и зарплаты. Инфляция начинает поддерживать сама себя (спираль «цены → зарплаты»).</li>
+<li><b>Последствия:</b> проигрывают кредиторы, пенсионеры и бюджетники с фиксированным доходом, владельцы сбережений; выигрывают должники и государство. Плюс издержки меню (переписывать ценники), издержки «стоптанных башмаков» (бегать по банкам), неопределённость и падение инвестиций.</li>
+<li>Россия: инфляция около 6,3% (сентябрь 2026), цель ЦБ 4%.</li>
+</ul>
+</div></details>
+
+<details open data-id="q15"><summary><span class="n">15</span><span class="q">Кривая Филлипса. Стагфляция</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>Филлипс (1958):</b> обратная связь между инфляцией и безработицей. В коротком периоде можно снизить безработицу ценой роста инфляции и наоборот.</li>
+<li><b>Модифицированная (Фридмен, Фелпс):</b> π = πe − β(u − u*). В долгом периоде кривая вертикальна на уровне естественной безработицы u*. Стимулирование спроса тогда только разгоняет инфляцию.</li>
+<li><b>Стагфляция:</b> одновременно растут инфляция и безработица, производство падает. Пример: 1970-е, нефтяные шоки. Причина: отрицательный шок предложения (инфляция издержек). Кривая Филлипса смещается вверх-вправо.</li>
+<li>Лечить сложно: стимулируешь спрос, растёт инфляция; сдерживаешь, растёт безработица.</li>
+</ul>
+<svg class="g" viewBox="0 0 260 180"><path class="ax" d="M30 8V160H252"/><path class="d" d="M110 160V14"/><path class="c2" d="M46 20Q72 140 240 150"/><text x="14" y="16">π</text><text x="244" y="174">u</text><text x="104" y="174">u*</text><text class="w" x="116" y="26">LR</text><text class="a" x="190" y="140">SR</text></svg>
+</div></details>
+
+<details open data-id="q16"><summary><span class="n">16</span><span class="q">Антиинфляционное регулирование: прямые и косвенные методы</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>Прямые (административные):</b> контроль и заморозка цен и зарплат, предельные наценки, регулирование тарифов монополий, лимиты кредитов. Быстро, но вызывают дефицит и тень.</li>
+<li><b>Косвенные (рыночные).</b> Денежно-кредитные: повысить ключевую ставку, продавать облигации, поднять норму резервов. Бюджетные: сократить госрасходы и дефицит, поднять налоги. Политика доходов: зарплаты растут не быстрее производительности. Стимулирование предложения: льготы производителям.</li>
+<li><b>Против инфляции спроса</b> сдерживают AD. <b>Против инфляции издержек</b> поддерживают AS и сдерживают рост издержек.</li>
+<li><b>Адаптационная политика</b> (индексация доходов) против <b>активной</b> (подавление инфляции).</li>
+<li>Россия: с 2015 года режим таргетирования инфляции, цель 4%, главный инструмент ключевая ставка. Пик 21% в 2024–2025 годах, к июлю 2026 снижена до 14%.</li>
+</ul>
+</div></details>
+
+<h3>Тема 6. Денежный рынок</h3>
+
+<details open data-id="q17"><summary><span class="n">17</span><span class="q">Денежные агрегаты. Предложение денег. Кривые предложения денег</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>Функции денег:</b> мера стоимости, средство обращения, средство платежа, средство накопления, мировые деньги.</li>
+<li><b>Агрегаты</b> (ликвидность убывает). <b>M0</b>: наличные. <b>M1</b> = M0 + текущие счета. <b>M2</b> = M1 + срочные и сберегательные депозиты (в России это главный показатель денежной массы). <b>M3</b> = M2 + крупные депозиты, сертификаты. <b>L</b> = M3 + краткосрочные госбумаги.</li>
+<li><b>Ликвидность:</b> насколько быстро и без потерь актив превращается в наличные.</li>
+<li><b>Предложение денег:</b> Ms = денежный мультипликатор × денежная база. Деньги создают ЦБ (наличные, резервы) и коммерческие банки (кредиты).</li>
+<li><b>Кривые предложения.</b> Монетаристы: вертикальная, ЦБ держит количество денег (правило постоянного роста денежной массы). Кейнсианцы: горизонтальная, ЦБ держит ставку и подстраивает массу. Комбинированная политика даёт восходящую кривую.</li>
+</ul>
+</div></details>
+
+<details open data-id="q18"><summary><span class="n">18</span><span class="q">Спрос на деньги: виды, факторы. Кривые спроса (Кейнс и монетаристы)</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>Кейнс, три мотива.</b> Трансакционный (для покупок) и предосторожности (на непредвиденное) зависят от дохода Y. Спекулятивный (держать деньги вместо облигаций) зависит от ставки: чем выше r, тем меньше хочется держать деньги.</li>
+<li>Кейнсианская кривая спроса на деньги наклонена вниз по ставке. При очень низкой ставке она горизонтальна: <b>ликвидная ловушка</b>.</li>
+<li><b>Монетаристы</b> (количественная теория): MV = PY → Md = PY/V. Спрос зависит от дохода и цен, почти не зависит от ставки, поэтому кривая почти вертикальная.</li>
+<li><b>Факторы:</b> реальный доход, цены, ставка процента (альтернативная стоимость хранения денег), скорость обращения, платёжные технологии (карты и СБП снижают спрос на наличные), инфляционные ожидания.</li>
+</ul>
+</div></details>
+
+<details open data-id="q19"><summary><span class="n">19</span><span class="q">Равновесие на денежном рынке. Механизм денежной трансмиссии</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>Равновесие:</b> Md = Ms, получается равновесная ставка r*.</li>
+<li>Если ставка выше равновесной, денег у людей больше, чем нужно. Они покупают облигации, цены облигаций растут, ставка падает до r*. Цена облигации и ставка связаны обратно.</li>
+<li><b>Трансмиссия</b> это путь от действий ЦБ к реальной экономике. Кейнсианская: M↑ → r↓ → I↑ → AD↑ → Y↑ (через мультипликатор). Монетаристская: M↑ → у людей лишние деньги → тратят на товары и активы → номинальный Y↑, в долгом периоде растут только цены.</li>
+<li><b>Каналы:</b> процентный, кредитный, валютный, цен активов, ожиданий.</li>
+</ul>
+<svg class="g" viewBox="0 0 260 180"><path class="ax" d="M30 8V160H252"/><path class="c1" d="M140 14V160"/><path class="c2" d="M44 26Q92 128 240 146"/><path class="d" d="M30 112H140"/><circle cx="140" cy="112" r="4" fill="var(--accent)"/><text x="14" y="16">r</text><text x="244" y="174">M</text><text class="w" x="146" y="26">Ms</text><text class="a" x="212" y="134">Md</text><text x="8" y="116">r*</text></svg>
+</div></details>
+
+<details open data-id="q20"><summary><span class="n">20</span><span class="q">Банковская система. Создание денег. Банковский мультипликатор</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>Двухуровневая система:</b> 1) Центральный банк (Банк России); 2) коммерческие банки и небанковские кредитные организации.</li>
+<li><b>Функции ЦБ:</b> монопольная эмиссия наличных, банк банков (резервы, кредитор последней инстанции), банк правительства, денежно-кредитная политика, надзор за банками, валютное регулирование.</li>
+<li><b>Функции коммерческих банков:</b> принимают депозиты, выдают кредиты, ведут расчёты.</li>
+<li><b>Резервы:</b> обязательные (rr × депозиты, лежат в ЦБ) и избыточные (сверх нормы, их можно выдать в кредит).</li>
+<li><b>Две цели банка конфликтуют:</b> прибыльность (больше кредитов) и ликвидность (держать деньги для вкладчиков).</li>
+<li><b>Создание денег:</b> депозит 100 при rr 10%: 10 в резерв, 90 в кредит, они становятся депозитом в другом банке и так далее. Итого 100 × 1/rr = 1000. <b>Банковский мультипликатор</b> m = 1/rr.</li>
+</ul>
+</div></details>
+
+<h3>Тема 7–8. Бюджет и денежно-кредитная политика</h3>
+
+<details open data-id="q21"><summary><span class="n">21</span><span class="q">Кредитно-денежная политика: сущность, виды, инструменты</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>Что это:</b> действия ЦБ по изменению денежной массы и ставок. Цели: стабильные цены (главное), занятость, рост, устойчивый курс.</li>
+<li><b>Мягкая (дешёвых денег, стимулирующая), при спаде:</b> снизить ставку, снизить норму резервов, покупать гособлигации → M↑, r↓, I↑, Y↑.</li>
+<li><b>Жёсткая (дорогих денег, сдерживающая), при инфляции:</b> всё наоборот.</li>
+<li><b>Инструменты.</b> Операции на открытом рынке (ЦБ покупает облигации и вбрасывает деньги, продаёт и изымает). Учётная (в России ключевая) ставка: цена денег для банков. Норма обязательных резервов. Плюс прямые меры: лимиты кредитов, потолки ставок.</li>
+<li><b>Проблемы:</b> лаги (эффект через 6–18 месяцев), конфликт целей (инфляция против роста), в долгом периоде деньги нейтральны и влияют только на цены.</li>
+<li>Россия 2026: ставка 14%, ЦБ смягчает политику после пика 21%, но реальная ставка всё ещё высокая, около 7–8%.</li>
+</ul>
+</div></details>
+
+<details open data-id="q22"><summary><span class="n">22</span><span class="q">Госбюджет: структура, дефицит, профицит. Госдолг и его последствия</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>Госбюджет</b> это план доходов и расходов государства (в России на 3 года). Бюджетная система РФ: федеральный, региональные, местные бюджеты и внебюджетные фонды (Социальный фонд, ФОМС).</li>
+<li><b>Доходы:</b> налоговые (НДС, НДФЛ, налог на прибыль, НДПИ, акцизы, пошлины), неналоговые (дивиденды госкомпаний, аренда госимущества), безвозмездные поступления.</li>
+<li><b>Расходы:</b> социальная политика, оборона, экономика, образование, здравоохранение, обслуживание долга, трансферты регионам.</li>
+<li><b>Состояние:</b> дефицит (расходы больше доходов), профицит, сбалансированный. Дефицит бывает <b>структурный</b> (из-за политики) и <b>циклический</b> (в спад налоги падают, пособия растут).</li>
+<li><b>Чем закрывают дефицит:</b> внутренние займы (ОФЗ, вытесняют частные инвестиции), внешние займы, эмиссия (ведёт к инфляции), резервные фонды (ФНБ).</li>
+<li><b>Профицит</b> позволяет гасить долг и копить резервы, но сдерживает экономику.</li>
+<li><b>Госдолг</b> это накопленные дефициты, внутренний и внешний. Опасности роста: растут расходы на обслуживание, растут ставки и вытесняются инвестиции, бремя переходит на будущие поколения, риск дефолта. У России долг около 15–20% ВВП, это низкий уровень.</li>
+</ul>
+</div></details>
+
+<details open data-id="q23"><summary><span class="n">23</span><span class="q">Налоги: сущность, функции, виды. Принципы налогообложения</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>Налог</b> это обязательный безвозмездный платёж в бюджет.</li>
+<li><b>Функции:</b> фискальная (наполнить бюджет), регулирующая (стимулировать или сдерживать), распределительная (сглаживать неравенство), контрольная.</li>
+<li><b>Виды.</b> Прямые (НДФЛ, на прибыль, на имущество) и косвенные (входят в цену: НДС, акцизы, пошлины). Прогрессивные (ставка растёт с доходом), пропорциональные, регрессивные. Федеральные, региональные, местные.</li>
+<li><b>Принципы Адама Смита:</b> справедливость (по способности платить), определённость, удобство, экономичность сбора. Современные добавляют всеобщность и однократность.</li>
+<li><b>Кривая Лаффера:</b> выше определённой ставки сборы падают, потому что бизнес уходит в тень.</li>
+<li>Россия: прогрессивный НДФЛ 13–22% с 2025 года, налог на прибыль 25% с 2025 года, НДС 22% с 2026 года.</li>
+</ul>
+</div></details>
+
+<details open data-id="q24"><summary><span class="n">24</span><span class="q">Фискальная политика: цели, стимулирующая и сдерживающая</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>Фискальная (бюджетно-налоговая) политика:</b> правительство меняет госрасходы, налоги и трансферты ради стабильного роста, занятости и цен.</li>
+<li><b>Стимулирующая</b> (при спаде): G↑, T↓, трансферты↑. Растёт дефицит.</li>
+<li><b>Сдерживающая</b> (при перегреве и инфляции): G↓, T↑.</li>
+<li><b>Дискреционная:</b> сознательные решения правительства и парламента. <b>Автоматическая:</b> встроенные стабилизаторы, работают сами. Это прогрессивные налоги и пособия по безработице: в спад налоги сами падают, а выплаты растут.</li>
+<li><b>Мультипликаторы:</b> госрасходов 1/(1 − MPC), налоговый −MPC/(1 − MPC), сбалансированного бюджета 1.</li>
+<li><b>Проблемы:</b> лаги (пока заметили, приняли закон, заработало), эффект вытеснения (государство занимает → ставки растут → частные инвестиции падают), политический цикл перед выборами.</li>
+</ul>
+</div></details>
+
+<details open data-id="q25"><summary><span class="n">25</span><span class="q">Модель IS-LM: кривые, наклон, сдвиги, равновесие</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>IS</b>: все сочетания ставки r и дохода Y, при которых равновесен товарный рынок (I = S). Наклон вниз: r↓ → I↑ → Y↑. <b>Сдвиг вправо:</b> G↑, T↓, рост автономного потребления или инвестиций, рост чистого экспорта.</li>
+<li><b>LM</b>: сочетания r и Y, при которых равновесен денежный рынок (Md = Ms). Наклон вверх: Y↑ → нужно больше денег → r↑. <b>Сдвиг вправо:</b> M↑ (или P↓).</li>
+<li><b>Наклоны:</b> IS положе, если инвестиции чувствительны к ставке и мультипликатор большой. LM горизонтальна в ликвидной ловушке и вертикальна в классическом случае.</li>
+<li><b>Равновесие:</b> пересечение IS и LM, оба рынка в равновесии одновременно. Меняется при сдвиге любой из кривых.</li>
+</ul>
+<svg class="g" viewBox="0 0 260 180"><path class="ax" d="M30 8V160H252"/><path class="c1" d="M50 30L230 150"/><path class="c2" d="M50 150L230 30"/><path class="d" d="M140 90V160M30 90H140"/><circle cx="140" cy="90" r="4" fill="var(--accent)"/><text x="14" y="16">r</text><text x="244" y="174">Y</text><text class="w" x="214" y="140">IS</text><text class="a" x="214" y="46">LM</text><text x="134" y="174">Y*</text><text x="10" y="94">r*</text></svg>
+</div></details>
+
+<details open data-id="q26"><summary><span class="n">26</span><span class="q">Эффективность фискальной и денежной политики в IS-LM</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>Фискальное стимулирование:</b> IS сдвигается вправо, Y↑, но и r↑, а рост ставки вытесняет часть частных инвестиций.</li>
+<li><b>Денежное стимулирование:</b> LM сдвигается вправо, Y↑, r↓.</li>
+<li><b>Фискальная эффективнее,</b> когда LM пологая, а IS крутая (инвестиции слабо реагируют на ставку).</li>
+<li><b>Денежная эффективнее,</b> когда LM крутая, а IS пологая.</li>
+<li><b>Крайние случаи.</b> Ликвидная ловушка (LM горизонтальна): денежная политика бессильна, фискальная работает на полную. Инвестиционная ловушка (IS вертикальна): денежная бессильна. Классический случай (LM вертикальна): фискальная бессильна из-за полного вытеснения, денежная работает.</li>
+<li><b>Комбинация:</b> G↑ вместе с M↑ даёт рост Y без роста ставки.</li>
+</ul>
+</div></details>
+
+<h3>Тема 9. Открытая экономика</h3>
+
+<details open data-id="q27"><summary><span class="n">27</span><span class="q">Платёжный баланс: понятие, структура, сальдо</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>Платёжный баланс:</b> запись всех операций резидентов страны с остальным миром за период.</li>
+<li><b>Счёт текущих операций:</b> торговый баланс (экспорт − импорт товаров), услуги, первичные доходы (зарплаты, проценты, дивиденды), вторичные доходы (переводы мигрантов, помощь).</li>
+<li><b>Счёт операций с капиталом:</b> капитальные трансферты, нематериальные активы.</li>
+<li><b>Финансовый счёт:</b> прямые, портфельные и прочие инвестиции, резервные активы ЦБ.</li>
+<li>Плюс статья «чистые ошибки и пропуски».</li>
+<li>Принцип двойной записи, поэтому итог всегда равен 0. Дефицит текущего счёта покрывается притоком капитала или тратой резервов, профицит наоборот.</li>
+<li>Россия: обычно профицит текущего счёта (экспорт сырья) и отток капитала.</li>
+</ul>
+</div></details>
+
+<details open data-id="q28"><summary><span class="n">28</span><span class="q">Сравнительное преимущество Рикардо и современные теории торговли</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>Смит, абсолютное преимущество:</b> страна производит то, что делает дешевле других в абсолютных затратах.</li>
+<li><b>Рикардо, сравнительное преимущество:</b> даже если страна лучше во всём, ей выгодно специализироваться там, где ниже альтернативные издержки. Классика: Англия и сукно, Португалия и вино. Торговля выгодна обеим.</li>
+<li><b>Хекшер–Олин:</b> страна экспортирует товары, для которых нужен её избыточный фактор (много земли → зерно, много капитала → техника). <b>Парадокс Леонтьева:</b> США, богатые капиталом, экспортировали трудоёмкие товары.</li>
+<li><b>Жизненный цикл товара</b> (Вернон): производство переезжает из богатых стран в бедные по мере старения товара. <b>Конкурентные преимущества Портера</b> («ромб»). <b>Новая теория торговли Кругмана:</b> эффект масштаба, торговля похожими товарами.</li>
+<li><b>Выгоды торговли:</b> специализация, производительность, ниже цены, больше выбор, конкуренция.</li>
+</ul>
+</div></details>
+
+<details open data-id="q29"><summary><span class="n">29</span><span class="q">Свободная торговля: за и против. Протекционизм: инструменты, выгоды и потери</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>За свободную торговлю:</b> специализация по сравнительным преимуществам, эффективность, ниже цены, больше выбор, конкуренция, доступ к технологиям.</li>
+<li><b>Аргументы протекционизма:</b> защита молодых отраслей, национальная безопасность (оборона, еда), сохранение рабочих мест, защита от демпинга, диверсификация экономики, доходы бюджета.</li>
+<li><b>Тарифные инструменты:</b> пошлины адвалорные (% от стоимости), специфические (фиксированная сумма за единицу), комбинированные.</li>
+<li><b>Нетарифные:</b> квоты, лицензирование, эмбарго, добровольные ограничения экспорта, экспортные субсидии, технические и санитарные стандарты.</li>
+<li><b>Кто выигрывает от пошлины:</b> отечественные производители и бюджет. <b>Кто проигрывает:</b> потребители (цены выше), плюс общество несёт чистые потери эффективности.</li>
+<li><b>ВТО</b> снижает барьеры, Россия в ВТО с 2012 года. Плюсы: доступ к рынкам, дешёвый импорт. Минусы: давление на слабые отрасли.</li>
+</ul>
+</div></details>
+
+<details open data-id="q30"><summary><span class="n">30</span><span class="q">Валютный рынок и валютный курс. Свободный и регулируемый рынок</span><span class="chev">›</span></summary><div class="body">
+<ul>
+<li><b>Валютный курс:</b> цена одной валюты в другой. Котировка прямая (рублей за 1 доллар) и косвенная (долларов за 1 рубль).</li>
+<li><b>Номинальный и реальный курс:</b> e_real = e × P*/P, учитывает цены в двух странах.</li>
+<li><b>Свободный (плавающий) рынок:</b> курс задают спрос и предложение. Спрос на валюту: импортёры, туристы, вывоз капитала. Предложение: экспортёры, иностранные инвесторы. Равновесие там, где спрос равен предложению. Россия: плавающий курс с ноября 2014 года.</li>
+<li><b>Регулируемый (фиксированный) рынок:</b> ЦБ держит курс валютными интервенциями (продаёт или покупает валюту), валютным контролем, обязательной продажей экспортной выручки. Есть промежуточные режимы: валютный коридор, ползущая привязка.</li>
+<li><b>Девальвация и ревальвация:</b> официальное снижение и повышение курса при фиксированном режиме. При плавающем говорят «обесценение» и «укрепление».</li>
+<li><b>Факторы курса:</b> торговый баланс, разница инфляции (паритет покупательной способности e = P/P*), разница ставок, потоки капитала, ожидания, цены на нефть, санкции.</li>
+<li><b>Дилемма:</b> стабильный курс даёт предсказуемость, гибкий смягчает внешние шоки.</li>
+</ul>
+</div></details>
+</div>
+
+
+
+<p class="muted" style="margin-top:40px">Собрано по фото решений 30 билетов. Б-4 №3 на фото не было. В решениях на фото исправлены две описки: Б-3 (1085 → 1065) и Б-8 (850 → 890).</p>
+</main>
+<script>
+function tog(sel,open){document.querySelectorAll(sel+' details').forEach(function(d){d.open=open})}
+var N=function(s){if(s==null)return NaN;s=String(s).replace(/[\s ]/g,'').replace(/[−–—]/g,'-').replace(',','.');return s===''?NaN:parseFloat(s)};
+var L=function(s){return String(s||'').replace(/[−–—]/g,'-').split(/[\s;]+/).map(function(x){return N(x.replace(/,$/,''))}).filter(function(x){return !isNaN(x)})};
+var F=function(x,d){if(typeof x!=='number'||!isFinite(x))return '—';var p=Math.pow(10,d==null?3:d);var r=Math.round(x*p)/p;return String(r).replace('.',',').replace('-','−')};
+var P=function(x){return x>1?x/100:x};
+var Z=function(x){return isNaN(x)?0:x};
+var has=function(x){return typeof x==='number'&&!isNaN(x)};
+var CALC={
+mult:{t:'Мультипликаторы: как изменится ВВП',f:[['mpc','MPC'],['mps','или MPS'],['y0','Y0, если дан'],['dg','ΔG (минус, если сократили)','s'],['dt','ΔT (плюс, если повысили)','s'],['dtr','ΔTR','s'],['di','ΔI','s']],
+ c:function(v){var c=N(v.mpc),s=N(v.mps);if(!has(c)&&has(s))c=1-s;if(!has(c)||c<=0||c>=1)return null;s=1-c;
+  var kg=1/s,ktr=c/s,kt=-c/s,dg=Z(N(v.dg)),dt=Z(N(v.dt)),dtr=Z(N(v.dtr)),di=Z(N(v.di)),dy=0;
+  var r=[['MPC / MPS',F(c)+' / '+F(s)],['kG = kI = 1 / MPS',F(kg)],['kTR = MPC / MPS',F(ktr)],['kT = −MPC / MPS',F(kt)]];
+  var B=function(x){return x<0?'('+F(x)+')':F(x)};
+  if(dg){r.push(['kG·ΔG = '+F(kg)+'·'+B(dg),F(kg*dg)]);dy+=kg*dg}
+  if(dtr){r.push(['kTR·ΔTR = '+F(ktr)+'·'+B(dtr),F(ktr*dtr)]);dy+=ktr*dtr}
+  if(dt){r.push(['kT·ΔT = '+B(kt)+'·'+B(dt),F(kt*dt)]);dy+=kt*dt}
+  if(di){r.push(['kI·ΔI = '+F(kg)+'·'+B(di),F(kg*di)]);dy+=kg*di}
+  if(dg||dt||dtr||di)r.push(['ΔY',F(dy)]);
+  var y0=N(v.y0);if(has(y0))r.push(['Y1 = Y0 + ΔY',F(y0+dy)]);
+  return r}},
+back:{t:'Обратная: найти k, MPC или ΔI',f:[['dy','ΔY','s'],['di','ΔI, если дан','s'],['mpc','MPC, если дан'],['mps','или MPS']],
+ c:function(v){var dy=N(v.dy),di=N(v.di),c=N(v.mpc),s=N(v.mps);if(!has(dy))return null;
+  if(has(di)&&di){var k=dy/di;return [['k = ΔY / ΔI',F(k)],['MPC = 1 − 1/k',F(1-1/k)],['MPS = 1/k',F(1/k)]]}
+  if(!has(s)&&has(c))s=1-c;if(has(s)&&s>0)return [['k = 1 / MPS',F(1/s)],['ΔI = ΔY / k',F(dy*s)]];
+  return null}},
+cpi:{t:'ИПЦ и дефлятор (числа через пробел)',f:[['p0','P0 старые цены','l'],['p1','P1 новые цены','l'],['q0','Q0 старое кол-во','l'],['q1','Q1 новое кол-во','l']],
+ c:function(v){var p0=L(v.p0),p1=L(v.p1),q0=L(v.q0),q1=L(v.q1),r=[],n=p0.length;if(!n||p1.length!==n)return null;
+  var dot=function(a,b){var s=0;for(var i=0;i<n;i++)s+=a[i]*b[i];return s};
+  if(q0.length===n){var a=dot(p1,q0),b=dot(p0,q0);r.push(['ИПЦ = ΣP1Q0 / ΣP0Q0',F(a)+' / '+F(b)+' = '+F(a/b*100,1)+'%'])}
+  if(q1.length===n){var a2=dot(p1,q1),b2=dot(p0,q1);r.push(['Дефлятор = ΣP1Q1 / ΣP0Q1',F(a2)+' / '+F(b2)+' = '+F(a2/b2*100,1)+'%'])}
+  return r}},
+real:{t:'Реальный ВВП и инфляция',f:[['yn1','Yn текущего года'],['dyn','на сколько вырос Yn'],['yn0','или Yn прошлого года'],['d','дефлятор (1,1 или 110)']],
+ c:function(v){var yn1=N(v.yn1),dyn=N(v.dyn),yn0=N(v.yn0),d=N(v.d);if(!has(yn1)||!has(d))return null;if(d>3)d=d/100;
+  if(!has(yn0)&&has(dyn))yn0=yn1-dyn;var yr1=yn1/d,r=[];
+  if(has(yn0))r.push(['Yn0 = Yr0 (базовый год)',F(yn0,2)]);
+  r.push(['Yr1 = Yn1 / дефлятор',F(yr1,2)]);
+  if(has(yn0)){r.push(['ΔYr = Yr1 − Yr0',F(yr1-yn0,2)]);r.push(['Темп роста реального ВВП',F((yr1-yn0)/yn0*100,2)+'%'])}
+  r.push(['π = (дефлятор − 1) · 100%',F((d-1)*100,2)+'%']);return r}},
+bank1:{t:'Банк: даны депозиты, кредиты, избыточные резервы',f:[['d','D депозиты'],['k','кредиты'],['er','ER избыточные']],
+ c:function(v){var d=N(v.d),k=N(v.k),er=N(v.er);if(!has(d)||!has(k)||!has(er))return null;var R=d-k,rr=R-er;
+  return [['R = D − кредиты',F(R)],['RR = R − ER',F(rr)],['rr = RR / D',F(rr/d*100,3)+'%']]}},
+bank2:{t:'Банк: даны депозиты, резервы, норма',f:[['d','D депозиты'],['R','R все резервы'],['rr','rr, %']],
+ c:function(v){var d=N(v.d),R=N(v.R),rr=P(N(v.rr));if(!has(d)||!has(rr))return null;var RR=rr*d,r=[['RR = rr · D',F(RR)]];if(has(R))r.push(['ER = R − RR',F(R-RR)]);return r}},
+bank3:{t:'Банк: норма, обязательные резервы, D = k·C',f:[['rr','rr, %'],['RR','RR обязательные'],['k','во сколько раз D больше C']],
+ c:function(v){var rr=P(N(v.rr)),RR=N(v.RR),k=N(v.k);if(!has(rr)||!has(RR))return null;var d=RR/rr,r=[['D = RR / rr',F(d,2)]];
+  if(has(k)&&k){r.push(['C = D / '+F(k),F(d/k,2)]);r.push(['M = C + D',F(d+d/k,2)])}return r}},
+bank4:{t:'Денежный мультипликатор',f:[['mb','MB денежная база'],['rr','rr, %'],['cr','cr']],
+ c:function(v){var mb=N(v.mb),rr=P(N(v.rr)),cr=N(v.cr);if(!has(rr)||!has(cr))return null;var km=(1+cr)/(cr+rr),r=[['km = (1 + cr) / (cr + rr)',F(km)]];if(has(mb))r.push(['M = km · MB',F(km*mb,1)]);return r}},
+unemp1:{t:'Безработица: население, вне рабочей силы, занятые',f:[['n','население'],['nt','нетрудоспособные'],['out','вне рабочей силы'],['e','занятые E'],['us','u*, %']],
+ c:function(v){var n=N(v.n),nt=N(v.nt),out=N(v.out),e=N(v.e),us=P(N(v.us));if(!has(n)||!has(out)||!has(e))return null;
+  var Lf=n-out,U=Lf-e,u=U/Lf,r=[];
+  if(has(nt))r.push(['Добровольно выбывшие = вне РС − нетрудоспособные',F(out-nt)]);
+  r.push(['L = население − вне РС',F(Lf)],['U = L − E',F(U)],['u = U / L',F(u*100,2)+'%']);
+  if(has(us)){var uc=u-us;r.push(['u цикл = u − u*',F(uc*100,2)+'%'],['циклических безработных = u цикл · L',F(uc*Lf)],['Оукен: ВВП ниже потенциального на 2,5 · u цикл',F(2.5*uc*100,2)+'%'])}
+  return r}},
+unemp2:{t:'Безработица: фрикционная, структурная, циклическая',f:[['fr','фрикционные'],['st','структурные'],['cy','циклические'],['us','u*, %']],
+ c:function(v){var fr=N(v.fr),st=N(v.st),cy=Z(N(v.cy)),us=P(N(v.us));if(!has(fr)||!has(st)||!has(us)||!us)return null;
+  var Un=fr+st,U=Un+cy,Lf=Un/us,u=U/Lf;
+  return [['U* = фрикц. + структ.',F(Un)],['U = все безработные',F(U)],['L = U* / u*',F(Lf,2)],['u = U / L',F(u*100,2)+'%'],['Оукен: ВВП ниже на 2,5 · (u − u*)',F(2.5*(u-us)*100,2)+'%']]}},
+money:{t:'Спрос на деньги',f:[['yn','Yn номинальный ВВП'],['v','V скорость'],['a','спрос со стороны активов через пробел','l']],
+ c:function(v){var yn=N(v.yn),V=N(v.v),a=L(v.a);if(!has(yn)||!has(V)||!V)return null;var m=yn/V,r=[['Mtr = Yn / V',F(m,2)]];
+  if(a.length)r.push(['Общий спрос',a.map(function(x){return F(x+m,2)}).join('; ')]);return r}},
+trade:{t:'Торговля: максимум, который может произвести страна',f:[['ax','A: max X'],['ay','A: max Y'],['bx','B: max X'],['by','B: max Y']],
+ c:function(v){var ax=N(v.ax),ay=N(v.ay),bx=N(v.bx),by=N(v.by);if(![ax,ay,bx,by].every(has))return null;
+  var axo=ay/ax,bxo=by/bx,ayo=ax/ay,byo=bx/by;
+  return [['АИ X: A = '+F(ay)+'/'+F(ax)+', B = '+F(by)+'/'+F(bx),F(axo)+' и '+F(bxo)],['X экспортирует',axo<bxo?'A':axo>bxo?'B':'одинаково'],['АИ Y: A = '+F(ax)+'/'+F(ay)+', B = '+F(bx)+'/'+F(by),F(ayo)+' и '+F(byo)],['Y экспортирует',ayo<byo?'A':ayo>byo?'B':'одинаково']]}},
+tax:{t:'Тип налога (через пробел, по возрастанию дохода)',f:[['y','доходы','l'],['t','налоги','l']],
+ c:function(v){var y=L(v.y),t=L(v.t);if(!y.length||y.length!==t.length)return null;var s=y.map(function(x,i){return t[i]/x*100});
+  var up=true,dn=true,eq=true;for(var i=1;i<s.length;i++){var d=s[i]-s[i-1];if(d<=1e-9)up=false;if(d>=-1e-9)dn=false;if(Math.abs(d)>1e-9)eq=false}
+  return [['Ставки t = T / Y',s.map(function(x){return F(x,2)+'%'}).join('; ')],['Тип',eq?'пропорциональный':up?'прогрессивный':dn?'регрессивный':'смешанный']]}},
+va:{t:'Добавленная стоимость по стадиям (цены через пробел)',f:[['p','цены стадий','l']],
+ c:function(v){var p=L(v.p);if(!p.length)return null;var d=p.map(function(x,i){return i?x-p[i-1]:x});
+  return [['ДС по стадиям',d.map(function(x){return F(x,2)}).join('; ')],['Итого = в ВВП',F(d.reduce(function(a,b){return a+b},0),2)]]}}
+};
+if(typeof document!=='undefined'){
+ document.documentElement.classList.add('js');
+ tog('#voprosy-list',false);
+ var host=document.getElementById('calcs');
+ if(host)Object.keys(CALC).forEach(function(key){
+  var c=CALC[key],box=document.createElement('div');box.className='cl';
+  var h='<div class="cl-t">'+c.t+'</div><div class="cl-f">';
+  c.f.forEach(function(fl){var im=(fl[2]==='s'||fl[2]==='l')?'':' inputmode="decimal"';h+='<label><span>'+fl[1]+'</span><input'+im+' autocomplete="off" data-k="'+fl[0]+'"></label>'});
+  h+='</div><div class="cl-o"></div>';box.innerHTML=h;host.appendChild(box);
+  var out=box.querySelector('.cl-o');
+  var run=function(){var v={};box.querySelectorAll('input').forEach(function(i){v[i.dataset.k]=i.value});var rows=null;try{rows=c.c(v)}catch(e){}
+   out.innerHTML=rows&&rows.length?rows.map(function(r){return '<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join(''):'<div class="muted">Введи числа</div>'};
+  box.addEventListener('input',run);run();
+ });
+}
+
+</script>
+</body>
+</html>
